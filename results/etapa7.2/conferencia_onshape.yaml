@@ -111,7 +111,7 @@ veiculos:
     area_texto: '142.922'
     modelo_atual:
       massa_kg: 6506.2515497330105
-      diferenca_massa_kg: 0.006776192351935606
+      massa_concorda_p129: true
       diferenca_cg_m:
       - -1.7473403012793837e-17
       - -4.549615265307841e-23
@@ -168,9 +168,9 @@ veiculos:
       medido: 3648.0512
       medido_texto: '3648.0512'
       casas_mostradas: 4
-      previsto: 3648.0511768900874
-      desvio_abs: 2.310991249032668e-05
-      desvio_rel: 6.3348652115202935e-09
+      previsto: 3648.051176890087
+      desvio_abs: 2.310991294507403e-05
+      desvio_rel: 6.334865336175166e-09
       meia_resolucao: 5.0e-05
       dentro: true
     - grandeza: Iyy
@@ -178,9 +178,9 @@ veiculos:
       medido: 3639.2293
       medido_texto: '3639.2293'
       casas_mostradas: 4
-      previsto: 3639.229310906902
-      desvio_abs: -1.0906901934504276e-05
-      desvio_rel: -2.9970361861551007e-09
+      previsto: 3639.2293109069014
+      desvio_abs: -1.0906901479756925e-05
+      desvio_rel: -2.9970360611980533e-09
       meia_resolucao: 5.0e-05
       dentro: true
     - grandeza: Izz
@@ -239,7 +239,7 @@ veiculos:
     area_texto: '188.407'
     modelo_atual:
       massa_kg: 3190.4186543770033
-      diferenca_massa_kg: -0.015031141172130447
+      massa_concorda_p129: true
       diferenca_cg_m:
       - 5.8102652394226295e-08
       - -3.8273825131093786e-07
@@ -337,7 +337,7 @@ veiculos:
     area_texto: '14.2848'
     modelo_atual:
       massa_kg: 348.1263316475313
-      diferenca_massa_kg: -0.0006332981443506469
+      massa_concorda_p129: true
       diferenca_cg_m:
       - 0.0
       - 0.0

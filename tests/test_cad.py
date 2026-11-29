@@ -526,7 +526,10 @@ def test_pendencia_recompilar_onshape():
     """A conferência registra que os arquivos atuais ainda não foram compilados, com as diferenças por veículo."""
     md = (RAIZ / "results/etapa7.2/conferencia_onshape.md").read_text(encoding="utf-8")
     assert "**Pendência (decisão do Fabio, 2026-11-06):**" in md and "bocais e do aeroshell" in md
-    assert "Orbitador +6,8 g; Lander −0,015 kg; MAV −0,6 g" in md
+    # desde 2026-11-29 (issue #82) as diferenças de massa ficam no diagnóstico, e a conferência leva o sim/não da P-129
+    assert "(P-129, NÃO VALIDADA): Orbitador sim; Lander sim; MAV sim." in md
+    dg = (RAIZ / "results/etapa7.2/diagnostico_conferencia_onshape.md").read_text(encoding="utf-8")
+    assert all(x in dg for x in ("(+6,8 g) |", "(−0,015 kg) |", "(−0,6 g) |"))
     # desde 2026-11-14 a conferência da descida fica no arquivo de diagnóstico, fora da comparação do CI; os dígitos do
     # resíduo mudam com a CPU (regra 6), então confere-se o limite: o mesmo de tests/test_orbitador_eletrico.py, a
     # tolerância da verificação da espiral de baixo empuxo (config/baixo_empuxo.yaml, P-046)

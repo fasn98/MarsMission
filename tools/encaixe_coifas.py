@@ -7,7 +7,9 @@
 - Folgas mínimas radial e axial entre os corpos e o envelope, onde ocorrem, e a comparação com results/etapa7.2.
 - Roteiro numerado para conferir tudo numa Assembly do Onshape.
 Saída: results/etapa7.2b/ (envelope_vulcan.fs, envelope_falcon_heavy.fs, orbitador.fs, lander_4_65.fs, lander_4_5.fs,
-folgas.yaml, folgas.md, roteiro_onshape.md)
+folgas.yaml, folgas.md, roteiro_onshape.md, diagnostico_encaixe_coifas.md)
+- Massa e inércia com 6 contra 13 algarismos: as diferenças, de ~1e-6 a ~1e-5 da grandeza, amplificam o ruído entre CPUs
+  acima da P-039 (issue #82). Os valores vão para o diagnóstico, e folgas.yaml leva só o sim/não contra o limite da P-129.
 
 Uso: python tools/encaixe_coifas.py
 """
@@ -37,6 +39,7 @@ N_EIXO, N_ANGULO = 401, 721   # 721 pontos = 720 intervalos de 0,5°: a grade pa
 _ENC = ler("config/cad.yaml")["encaixe"]
 # parâmetros numéricos de implementação; valor e justificativa em config/cad.yaml
 EMPATE_M, CASAS_DE_ORDEM = v(_ENC["empate_m"]), int(v(_ENC["casas_de_ordem"]))
+P129 = next(p for p in ler("config/premissas.yaml")["premissas"] if p["id"] == "P-129")["valor"]
 
 
 # ------------------------------------------------------------------------------------------------- envelopes
@@ -330,12 +333,15 @@ def main():
         for nome, x, y in (("folga radial", ant["radial_m"], ra["folga_radial_m"]), ("distância no Measure", ant["measure_m"], ra["distancia_measure_m"]), ("z da folga radial", ant["z_m"], ra["z_m"]), ("raio do corpo", ant["raio_m"], ra["raio_do_corpo_m"]), ("folga axial", ant["axial_m"], axx["folga_axial_m"]), ("z do topo", ant["z_axial_m"], axx["z_m"])):
             compara.append({"veiculo": li["veiculo"], "leitura": li["leitura"], "grandeza": nome, "antes": x, "agora": y, "diferenca_m": y - x, "igual_em_3_casas": br(x) == br(y)})
     compara.sort(key=lambda x: (-round(abs(x["diferenca_m"]), CASAS_DE_ORDEM), x["veiculo"], x["leitura"], x["grandeza"]))
-    props = {}
+    props, difs = {}, {}   # difs: diferenças 13 menos 6 algarismos, só para o diagnóstico
     for k, cs in {"lander": ve["lander"], "orbitador": ve["orbitador"], "mav": ve["mav"], "lander_4_5": lan45}.items():
         m6, cg6, i6 = propriedades(com_6_algarismos(cs), dens)
         m13, cg13, i13 = propriedades(cs, dens)
-        props[k] = {"massa_6_kg": m6, "massa_13_kg": m13, "dif_massa_kg": m13 - m6, "dif_cg_max_m": max(abs(a - b) for a, b in zip(cg6, cg13)),
-                    "dif_inercia_max_kg_m2": max(abs(a - b) for x, y in zip(i6, i13) for a, b in zip(x, y)),
+        di = max(abs(a - b) for x, y in zip(i6, i13) for a, b in zip(x, y))
+        i_max = max(abs(a) for x in i13 for a in x)
+        difs[k] = {"massa_kg": m13 - m6, "inercia_max_kg_m2": di, "inercia_max_13_kg_m2": i_max}
+        props[k] = {"massa_6_kg": m6, "massa_13_kg": m13, "massa_concorda_p129": abs(m13 - m6) <= P129["massa_relativa"] * abs(m13),
+                    "dif_cg_max_m": max(abs(a - b) for a, b in zip(cg6, cg13)), "inercia_concorda_p129": di <= P129["inercia_relativa"] * i_max,
                     "acima_p039": any(abs(a - b) > max(1e-9 * abs(b), 1e-10) for a, b in [(m6, m13)] + list(zip(cg6, cg13)) + [(a, b) for x, y in zip(i6, i13) for a, b in zip(x, y)])}
     # tanques de descida: posições gravadas no .fs e diferença entre eles
     td = [c for c in corpos["lander_4_65"] if c["nome"].startswith("Tanque descida")]
@@ -378,6 +384,7 @@ def main():
     (SAIDA / "folgas.yaml").write_text(yaml.safe_dump(out, sort_keys=False, allow_unicode=True), encoding="utf-8")
     escreve_md(out)
     escreve_roteiro(out)
+    escreve_diagnostico(out, difs)
 
 
 # ------------------------------------------------------------------------------------------------- relatórios
@@ -436,8 +443,11 @@ def escreve_md(o):
            f"**Nas casas mostradas no roteiro (3):** {'nenhuma folga ou posição mudou' if all(x['igual_em_3_casas'] for x in o['comparacao_grade_e_precisao']) else 'mudaram ' + ', '.join(sorted({x['grandeza'] for x in o['comparacao_grade_e_precisao'] if not x['igual_em_3_casas']}))}. **Maiores diferenças nos valores completos:**", "",
            "| Veículo | Leitura | Grandeza | Antes | Agora | Diferença (m) |", "| :- | :- | :- | -: | -: | -: |"]
     md += [f"| {x['veiculo']} | {x['leitura']} | {x['grandeza']} | {br(x['antes'], 9)} | {br(x['agora'], 9)} | " + f"{x['diferenca_m']:+.2e}".replace(".", ",").replace("-", "−") + " |" for x in o["comparacao_grade_e_precisao"][:6]]
-    md += ["", "**Massa, CG e inércia (6 × 13 algarismos), contra a tolerância da P-039:**", "", "| Veículo | Massa com 6 (kg) | Massa com 13 (kg) | Diferença (kg) | Maior diferença no CG (m) | Maior diferença na inércia (kg·m²) | Acima da P-039? |", "| :- | -: | -: | -: | -: | -: | :- |"]
-    md += [f"| {k} | {br(x['massa_6_kg'], 4)} | {br(x['massa_13_kg'], 4)} | {ex(x['dif_massa_kg'])} | {ex(x['dif_cg_max_m'])} | {ex(x['dif_inercia_max_kg_m2'])} | {'sim' if x['acima_p039'] else 'não'} |" for k, x in o["propriedades_6_e_13_algarismos"].items()]
+    md += ["", "**Massa, CG e inércia (6 × 13 algarismos), contra a tolerância da P-039:**", "",
+           f"As diferenças de massa e de inércia estão em results/etapa7.2b/diagnostico_encaixe_coifas.md, fora da comparação do CI (issue #82). Aqui fica se elas ficam dentro de {ex(P129['massa_relativa'])} da massa "
+           f"e de {ex(P129['inercia_relativa'])} do maior elemento do tensor de inércia (P-129, NÃO VALIDADA).", "",
+           "| Veículo | Massa com 6 (kg) | Massa com 13 (kg) | Massa concorda (P-129)? | Maior diferença no CG (m) | Inércia concorda (P-129)? | Acima da P-039? |", "| :- | -: | -: | :- | -: | :- | :- |"]
+    md += [f"| {k} | {br(x['massa_6_kg'], 4)} | {br(x['massa_13_kg'], 4)} | {'sim' if x['massa_concorda_p129'] else '**não**'} | {ex(x['dif_cg_max_m'])} | {'sim' if x['inercia_concorda_p129'] else '**não**'} | {'sim' if x['acima_p039'] else 'não'} |" for k, x in o["propriedades_6_e_13_algarismos"].items()]
     td, em = o["tanques_descida"], o["criterio_empate"]
     md += ["", f"**Tanques de descida:** distância do centro ao eixo: " + "; ".join(f"{r_:.15f}" for r_ in td["raios_do_centro_m"]).replace(".", ",") + f" m; maior diferença de {ex(td['diferenca_max_raio_m'])} m. z e raio {'iguais' if td['z_iguais'] and td['r_iguais'] else 'diferentes'}. "
            "Os tanques 2 e 3 são espelhos, bit a bit. O tanque 1 não fica igual a eles bit a bit: a coordenada y dos outros dois, 1,4 · sen 120°, é arredondada a 13 algarismos significativos em decimal.", "",
@@ -456,7 +466,11 @@ def escreve_md(o):
            "## Premissas propostas (não entraram em config/premissas.yaml; pendentes do Fabio)", "", "Nenhuma pendente." if not o["premissas_propostas"] else "| Id | Texto | Evidência |", "" if not o["premissas_propostas"] else "| :- | :- | :- |"]
     for p in o["premissas_propostas"]:
         md.append(f"| {p['id']} | {p['texto']} | {p['evidencia']} |")
-    md += ["", f"A espessura de {br(o['espessura_casca_m'], 2)} m da casca é escolha de construção, sem efeito nas folgas. Os arquivos .fs não foram compilados nesta máquina: a compilação é o primeiro passo do roteiro."]
+    md += ["", f"A espessura de {br(o['espessura_casca_m'], 2)} m da casca é escolha de construção, sem efeito nas folgas. Os arquivos .fs não foram compilados nesta máquina: a compilação é o primeiro passo do roteiro.",
+           "", "## Nota (2026-11-29, decisão do Fabio, issue #82): diferenças de massa e inércia no diagnóstico", "",
+           "As colunas \"Diferença (kg)\" e \"Maior diferença na inércia (kg·m²)\" da tabela 6 × 13 algarismos saíram daqui. As diferenças são de ~1e-6 a ~1e-5 da grandeza e "
+           "amplificavam o ruído entre CPUs acima da P-039 (regeneração da main em 80db72e). Os valores não mudaram e estão em results/etapa7.2b/diagnostico_encaixe_coifas.md. "
+           "No lugar delas ficam o sim/não contra o limite da P-129 (NÃO VALIDADA)."]
     (SAIDA / "folgas.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
 
@@ -539,6 +553,18 @@ def escreve_roteiro(o):
     passo("Para cada Assembly, anote o valor lido no Measure e o resultado do Check interference.")
     passo("Mande os valores para registro. O estudo compara cada um com o esperado desta página.")
     (SAIDA / "roteiro_onshape.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+
+
+def escreve_diagnostico(o, difs):
+    md = ["# Diagnóstico do encaixe nas coifas (gerado por tools/encaixe_coifas.py)", "",
+          "**Fora da comparação do CI** (CLAUDE.md, regra 6): diferenças de massa e de inércia entre os corpos com 6 e com 13 algarismos, de ~1e-6 a ~1e-5 da grandeza, "
+          "que amplificam o ruído entre CPUs acima da P-039 (issue #82). O resultado comparado, o sim/não contra o limite da P-129, está em results/etapa7.2b/folgas.md.", "",
+          f"Limites da P-129 (NÃO VALIDADA): abs(Δm) ≤ {ex(P129['massa_relativa'])} · m; maior abs(ΔI_ij) ≤ {ex(P129['inercia_relativa'])} · maior abs(I_ij); m e I com 13 algarismos.", "",
+          "| Veículo | Massa 13 menos 6 (kg) | Relativa à massa | Maior diferença na inércia (kg·m²) | Maior elemento do tensor (kg·m²) | Relativa |", "| :- | -: | -: | -: | -: | -: |"]
+    for k, d in difs.items():
+        m13 = o["propriedades_6_e_13_algarismos"][k]["massa_13_kg"]
+        md.append(f"| {k} | {ex(d['massa_kg'])} | {ex(d['massa_kg'] / m13)} | {ex(d['inercia_max_kg_m2'])} | {br(d['inercia_max_13_kg_m2'], 3)} | {ex(d['inercia_max_kg_m2'] / d['inercia_max_13_kg_m2'])} |")
+    (SAIDA / "diagnostico_encaixe_coifas.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

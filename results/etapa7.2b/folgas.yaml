@@ -412,30 +412,30 @@ propriedades_6_e_13_algarismos:
   lander:
     massa_6_kg: 3190.406282097587
     massa_13_kg: 3190.4186543770033
-    dif_massa_kg: 0.01237227941646779
+    massa_concorda_p129: true
     dif_cg_max_m: 4.106822136140664e-06
-    dif_inercia_max_kg_m2: 0.04593578003641596
+    inercia_concorda_p129: true
     acima_p039: true
   orbitador:
     massa_6_kg: 6506.245401470078
     massa_13_kg: 6506.2515497330105
-    dif_massa_kg: 0.006148262932583748
+    massa_concorda_p129: true
     dif_cg_max_m: 2.6369318379959594e-06
-    dif_inercia_max_kg_m2: 0.033993414141150424
+    inercia_concorda_p129: true
     acima_p039: true
   mav:
     massa_6_kg: 348.12696494567564
     massa_13_kg: 348.1263316475313
-    dif_massa_kg: -0.0006332981443506469
+    massa_concorda_p129: true
     dif_cg_max_m: 6.788608421848252e-06
-    dif_inercia_max_kg_m2: 0.0029331794003155665
+    inercia_concorda_p129: true
     acima_p039: true
   lander_4_5:
     massa_6_kg: 3154.718438192364
     massa_13_kg: 3154.7032144462405
-    dif_massa_kg: -0.01522374612341082
+    massa_concorda_p129: true
     dif_cg_max_m: 2.152730415705406e-06
-    dif_inercia_max_kg_m2: 0.04045695474042077
+    inercia_concorda_p129: true
     acima_p039: true
 tanques_descida:
   centros_m:

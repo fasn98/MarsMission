@@ -71,12 +71,14 @@ Antes: grade angular fixa e geometria com 6 algarismos, recalculadas aqui. Agora
 
 **Massa, CG e inércia (6 × 13 algarismos), contra a tolerância da P-039:**
 
-| Veículo | Massa com 6 (kg) | Massa com 13 (kg) | Diferença (kg) | Maior diferença no CG (m) | Maior diferença na inércia (kg·m²) | Acima da P-039? |
-| :- | -: | -: | -: | -: | -: | :- |
-| lander | 3 190,4063 | 3 190,4187 | 1,24e−02 | 4,11e−06 | 4,59e−02 | sim |
-| orbitador | 6 506,2454 | 6 506,2515 | 6,15e−03 | 2,64e−06 | 3,40e−02 | sim |
-| mav | 348,1270 | 348,1263 | −6,33e−04 | 6,79e−06 | 2,93e−03 | sim |
-| lander_4_5 | 3 154,7184 | 3 154,7032 | −1,52e−02 | 2,15e−06 | 4,05e−02 | sim |
+As diferenças de massa e de inércia estão em results/etapa7.2b/diagnostico_encaixe_coifas.md, fora da comparação do CI (issue #82). Aqui fica se elas ficam dentro de 1,00e−04 da massa e de 1,00e−04 do maior elemento do tensor de inércia (P-129, NÃO VALIDADA).
+
+| Veículo | Massa com 6 (kg) | Massa com 13 (kg) | Massa concorda (P-129)? | Maior diferença no CG (m) | Inércia concorda (P-129)? | Acima da P-039? |
+| :- | -: | -: | :- | -: | :- | :- |
+| lander | 3 190,4063 | 3 190,4187 | sim | 4,11e−06 | sim | sim |
+| orbitador | 6 506,2454 | 6 506,2515 | sim | 2,64e−06 | sim | sim |
+| mav | 348,1270 | 348,1263 | sim | 6,79e−06 | sim | sim |
+| lander_4_5 | 3 154,7184 | 3 154,7032 | sim | 2,15e−06 | sim | sim |
 
 **Tanques de descida:** distância do centro ao eixo: 1,400000000000000; 1,399999999999815; 1,399999999999815 m; maior diferença de 1,85e−13 m. z e raio iguais. Os tanques 2 e 3 são espelhos, bit a bit. O tanque 1 não fica igual a eles bit a bit: a coordenada y dos outros dois, 1,4 · sen 120°, é arredondada a 13 algarismos significativos em decimal.
 
@@ -104,3 +106,7 @@ Nenhuma pendente.
 
 
 A espessura de 0,01 m da casca é escolha de construção, sem efeito nas folgas. Os arquivos .fs não foram compilados nesta máquina: a compilação é o primeiro passo do roteiro.
+
+## Nota (2026-11-29, decisão do Fabio, issue #82): diferenças de massa e inércia no diagnóstico
+
+As colunas "Diferença (kg)" e "Maior diferença na inércia (kg·m²)" da tabela 6 × 13 algarismos saíram daqui. As diferenças são de ~1e-6 a ~1e-5 da grandeza e amplificavam o ruído entre CPUs acima da P-039 (regeneração da main em 80db72e). Os valores não mudaram e estão em results/etapa7.2b/diagnostico_encaixe_coifas.md. No lugar delas ficam o sim/não contra o limite da P-129 (NÃO VALIDADA).

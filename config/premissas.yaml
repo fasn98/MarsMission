@@ -1547,3 +1547,21 @@ premissas:
       limite.
     status: NÃO VALIDADA
 
+  - id: P-129
+    nome: concordancia_de_massa_e_inercia_entre_versoes_do_cad
+    valor: {massa_relativa: 1.0e-4, inercia_relativa: 1.0e-4}
+    unidade: >-
+      adimensional (massa: abs(Δm) ≤ massa_relativa · m; inércia: max abs(ΔI_ij) ≤ inercia_relativa · max abs(I_ij),
+      com m e I do modelo atual, de 13 algarismos)
+    uso: >-
+      tools/conferencia_onshape.py (massa do modelo atual contra a do arquivo compilado no Onshape) e
+      tools/encaixe_coifas.py (massa e inércia com 6 contra 13 algarismos): só o sim/não vai para os arquivos comparados
+      pelo CI; as diferenças vão para os diagnósticos (issue #82)
+    justificativa: >
+      PROPOSTA em 2026-11-29 (issue #82), pendente da aprovação do Fabio. SEM FONTE: o limite é escolha. As diferenças
+      entre o modelo atual e o arquivo compilado no Onshape, e entre as exportações com 6 e com 13 algarismos, são de
+      ~1e-6 a ~1e-5 da grandeza de origem. Subtraídas, elas amplificam o ruído entre CPUs (~1e-13 relativo) acima da
+      P-039 (main em 80db72e). O limite é a precisão relevante do estudo (~1e-4 relativo, a mesma de que parte a
+      P-039). Os valores observados ficam 20 vezes abaixo dele na massa e 8 vezes na inércia, e o ruído fica 9 ordens
+      abaixo. Um limite absoluto único, como 0,01 kg, não serve: no lander, a diferença já é de 0,015 kg.
+    status: NÃO VALIDADA

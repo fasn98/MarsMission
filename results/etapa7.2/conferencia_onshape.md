@@ -4,7 +4,7 @@
 
 Medição: Fabio, 2026-11-03, conta real do Onshape, FeatureScript versão 3112, arquivos do commit 32cb41d (cópias em tests/data/onshape/), Assign materials: sim. Unidades SI; inércias no centro de massa, nos eixos do Part Studio.
 
-Documento no Onshape: "MarsMission Fase 7", gerado com os arquivos do commit 32cb41d e versionado no Onshape como "etapa7.2-32cb41d". Os arquivos atuais (results/etapa7.2/*.fs) diferem dos compilados: modelo atual menos compilado, Orbitador +6,8 g; Lander −0,015 kg; MAV −0,6 g. Os previstos dos arquivos atuais estão em results/etapa7.2/parametros.yaml.
+Documento no Onshape: "MarsMission Fase 7", gerado com os arquivos do commit 32cb41d e versionado no Onshape como "etapa7.2-32cb41d". Os arquivos atuais (results/etapa7.2/*.fs) diferem dos compilados. A massa do modelo atual concorda com a do compilado dentro de 1,0e−04 da massa (P-129, NÃO VALIDADA): Orbitador sim; Lander sim; MAV sim. As diferenças de massa estão em results/etapa7.2/diagnostico_conferencia_onshape.md, fora da comparação do CI (issue #82). Os previstos dos arquivos atuais estão em results/etapa7.2/parametros.yaml.
 
 **Pendência (decisão do Fabio, 2026-11-06):** os três arquivos atuais, com 13 algarismos, não foram compilados no Onshape. A recompilação fica para depois da decisão do portão dos bocais e do aeroshell. Até lá, esta conferência vale só para o commit 32cb41d.
 
@@ -29,7 +29,7 @@ Arquivo tests/data/onshape/compilados_32cb41d/orbitador.fs; compilou: sim; peça
 | produtos de inércia | ~1e-13 (zero numérico) | — | maior valor absoluto +2,1e−13 | — | — | — |
 | área (m²) | 142,922 | 3 | não calculada pelo script | — | — | — |
 
-Modelo atual (results/etapa7.2/parametros.yaml) contra o arquivo compilado: massa +6,8e−03 kg; CG −1,7e−17, −4,5e−23, −2,3e−06 m.
+Modelo atual (results/etapa7.2/parametros.yaml) contra o arquivo compilado: massa concorda pela P-129: sim; CG −1,7e−17, −4,5e−23, −2,3e−06 m.
 
 ## Lander
 
@@ -50,7 +50,7 @@ Arquivo tests/data/onshape/compilados_32cb41d/lander.fs; compilou: sim; peças: 
 | volume (m³) | 6,9993 | 4 | 6,9993 | −7,2e−06 | −1,0e−06 | ± 5,0e−05: dentro |
 | área (m²) | 188,407 | 3 | não calculada pelo script | — | — | — |
 
-Modelo atual (results/etapa7.2/parametros.yaml) contra o arquivo compilado: massa −1,5e−02 kg; CG +5,8e−08, −3,8e−07, −2,3e−06 m.
+Modelo atual (results/etapa7.2/parametros.yaml) contra o arquivo compilado: massa concorda pela P-129: sim; CG +5,8e−08, −3,8e−07, −2,3e−06 m.
 
 ## MAV
 
@@ -69,9 +69,13 @@ Arquivo tests/data/onshape/compilados_32cb41d/mav.fs; compilou: sim; peças: 12 
 | produtos de inércia | ~1e-15 (zero numérico) | — | maior valor absoluto +0,0e+00 | — | — | — |
 | área (m²) | 14,2848 | 4 | não calculada pelo script | — | — | — |
 
-Modelo atual (results/etapa7.2/parametros.yaml) contra o arquivo compilado: massa −6,3e−04 kg; CG +0,0e+00, +0,0e+00, +6,8e−06 m.
+Modelo atual (results/etapa7.2/parametros.yaml) contra o arquivo compilado: massa concorda pela P-129: sim; CG +0,0e+00, +0,0e+00, +6,8e−06 m.
 
 
 ## Errata (2026-11-06, decisão do Fabio): 13 algarismos nos arquivos atuais
 
 Com 6 algarismos, o modelo atual menos o compilado era: Orbitador +0,6 g, CG z +3,2e−07 m; Lander −0,027 kg, CG z +1,8e−06 m; MAV sem diferença. Os valores vigentes são os da linha "Modelo atual" de cada veículo. A conferência contra o Onshape não muda: ela vale para os arquivos do commit 32cb41d, copiados em tests/data/onshape/.
+
+## Nota (2026-11-29, decisão do Fabio, issue #82): diferença de massa no diagnóstico
+
+A diferença de massa entre o modelo atual e o arquivo compilado saiu da linha "Modelo atual" de cada veículo e da introdução. Ela é de ~1e-6 da massa e amplificava o ruído entre CPUs acima da P-039 (regeneração da main em 80db72e). Os valores não mudaram e estão em results/etapa7.2/diagnostico_conferencia_onshape.md. Aqui fica o sim/não contra o limite da P-129 (NÃO VALIDADA).
