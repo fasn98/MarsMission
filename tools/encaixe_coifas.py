@@ -556,10 +556,11 @@ def escreve_roteiro(o):
 
 
 def escreve_diagnostico(o, difs):
+    sg_lim = lambda x: f"{x:.1e}".replace(".", ",").replace("-", "−")  # noqa: E731  (o mesmo formato do diagnóstico do Onshape)
     md = ["# Diagnóstico do encaixe nas coifas (gerado por tools/encaixe_coifas.py)", "",
           "**Fora da comparação do CI** (CLAUDE.md, regra 6): diferenças de massa e de inércia entre os corpos com 6 e com 13 algarismos, de ~1e-6 a ~1e-5 da grandeza, "
           "que amplificam o ruído entre CPUs acima da P-039 (issue #82). O resultado comparado, o sim/não contra o limite da P-129, está em results/etapa7.2b/folgas.md.", "",
-          f"Limites da P-129 (NÃO VALIDADA): abs(Δm) ≤ {ex(P129['massa_relativa'])} · m; maior abs(ΔI_ij) ≤ {ex(P129['inercia_relativa'])} · maior abs(I_ij); m e I com 13 algarismos.", "",
+          f"Limites da P-129 (NÃO VALIDADA): abs(Δm) ≤ {sg_lim(P129['massa_relativa'])} · m; maior abs(ΔI_ij) ≤ {sg_lim(P129['inercia_relativa'])} · maior abs(I_ij); m e I com 13 algarismos.", "",
           "| Veículo | Massa 13 menos 6 (kg) | Relativa à massa | Maior diferença na inércia (kg·m²) | Maior elemento do tensor (kg·m²) | Relativa |", "| :- | -: | -: | -: | -: | -: |"]
     for k, d in difs.items():
         m13 = o["propriedades_6_e_13_algarismos"][k]["massa_13_kg"]

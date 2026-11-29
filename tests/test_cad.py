@@ -395,6 +395,17 @@ def test_encaixe_coifas():
     # as premissas propostas não entraram
     ids = {p["id"] for p in ler("config/premissas.yaml")["premissas"]}
     assert not ({p["id"] for p in r["premissas_propostas"]} & ids)
+    # 6 × 13 algarismos (issue #82): o sim/não da massa confere com as massas gravadas e o limite da P-129; as diferenças
+    # ficam só no diagnóstico, uma linha por veículo
+    p129 = next(p for p in ler("config/premissas.yaml")["premissas"] if p["id"] == "P-129")["valor"]
+    props = r["propriedades_6_e_13_algarismos"]
+    assert set(props) == {"lander", "orbitador", "mav", "lander_4_5"}
+    for x in props.values():
+        assert "dif_massa_kg" not in x and "dif_inercia_max_kg_m2" not in x
+        assert x["massa_concorda_p129"] is (abs(x["massa_13_kg"] - x["massa_6_kg"]) <= p129["massa_relativa"] * abs(x["massa_13_kg"]))
+        assert x["massa_concorda_p129"] is True and x["inercia_concorda_p129"] is True
+    dg = (RAIZ / "results/etapa7.2b/diagnostico_encaixe_coifas.md").read_text(encoding="utf-8")
+    assert all(f"\n| {k} | " in dg for k in props)
 
 
 def test_comprimento_mav():
