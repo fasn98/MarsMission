@@ -395,6 +395,17 @@ def test_encaixe_coifas():
     # as premissas propostas não entraram
     ids = {p["id"] for p in ler("config/premissas.yaml")["premissas"]}
     assert not ({p["id"] for p in r["premissas_propostas"]} & ids)
+    # 6 × 13 algarismos (issue #82): o sim/não da massa confere com as massas gravadas e o limite da P-129; as diferenças
+    # ficam só no diagnóstico, uma linha por veículo
+    p129 = next(p for p in ler("config/premissas.yaml")["premissas"] if p["id"] == "P-129")["valor"]
+    props = r["propriedades_6_e_13_algarismos"]
+    assert set(props) == {"lander", "orbitador", "mav", "lander_4_5"}
+    for x in props.values():
+        assert "dif_massa_kg" not in x and "dif_inercia_max_kg_m2" not in x
+        assert x["massa_concorda_p129"] is (abs(x["massa_13_kg"] - x["massa_6_kg"]) <= p129["massa_relativa"] * abs(x["massa_13_kg"]))
+        assert x["massa_concorda_p129"] is True and x["inercia_concorda_p129"] is True
+    dg = (RAIZ / "results/etapa7.2b/diagnostico_encaixe_coifas.md").read_text(encoding="utf-8")
+    assert all(f"\n| {k} | " in dg for k in props)
 
 
 def test_comprimento_mav():
@@ -526,7 +537,10 @@ def test_pendencia_recompilar_onshape():
     """A conferência registra que os arquivos atuais ainda não foram compilados, com as diferenças por veículo."""
     md = (RAIZ / "results/etapa7.2/conferencia_onshape.md").read_text(encoding="utf-8")
     assert "**Pendência (decisão do Fabio, 2026-11-06):**" in md and "bocais e do aeroshell" in md
-    assert "Orbitador +6,8 g; Lander −0,015 kg; MAV −0,6 g" in md
+    # desde 2026-11-29 (issue #82) as diferenças de massa ficam no diagnóstico, e a conferência leva o sim/não da P-129
+    assert "(P-129, NÃO VALIDADA): Orbitador sim; Lander sim; MAV sim." in md
+    dg = (RAIZ / "results/etapa7.2/diagnostico_conferencia_onshape.md").read_text(encoding="utf-8")
+    assert all(x in dg for x in ("(+6,8 g) |", "(−0,015 kg) |", "(−0,6 g) |"))
     # desde 2026-11-14 a conferência da descida fica no arquivo de diagnóstico, fora da comparação do CI; os dígitos do
     # resíduo mudam com a CPU (regra 6), então confere-se o limite: o mesmo de tests/test_orbitador_eletrico.py, a
     # tolerância da verificação da espiral de baixo empuxo (config/baixo_empuxo.yaml, P-046)
