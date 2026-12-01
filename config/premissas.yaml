@@ -1600,3 +1600,17 @@ premissas:
       sólido o elétrico é de poucos watts, mas no hipergólico na tempestade ele é uma parte grande da carga de sobrevivência
       do lander (results/familia1/aquecimento_mav_lander.md).
     status: NÃO VALIDADA
+  - id: P-131
+    nome: sensibilidade_dv_ida
+    valor: {fator_dv_ida: 1.08}
+    unidade: adimensional (multiplica o Δv do trecho heliocêntrico da ida)
+    uso: config/orbitador_so_eletrico.yaml (sensibilidade_dv_ida), tools/orbitador_so_eletrico.py, results/familia1/diagnostico_orbitador_so_eletrico.md
+    justificativa: >
+      Sensibilidade aprovada pelo Fabio em 2026-11-26 (depois do portão da Etapa 2) e restrita ao NEXT-C em 2026-12-01;
+      diagnóstico, fora da conclusão comparada. SEM FONTE para o valor: os +8 % vêm da comparação com o caso publicado
+      (results/familia1/diagnostico_orbitador_so_eletrico.md, (b), Fig. 4 esquerda com as declinações publicadas: o Δv da
+      ida do modelo fica abaixo do publicado em [F121]), sem explicação com os dados publicados. O método é proposta, para
+      a aprovação do Fabio: o fator entra no expoente da razão de massas da ida (como a margem da P-014), na solução gravada,
+      sem reotimizar; o atraso é um limite superior, o xenônio a mais da ida à vazão de todos os ativos com o ciclo de
+      trabalho da P-120, como dias de empuxo antes da chegada.
+    status: NÃO VALIDADA

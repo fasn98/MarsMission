@@ -285,3 +285,17 @@ def test_conclusao_recusa_margem_nao_finita():
     r = {"margem_falcon_heavy": math.nan, "ultimo_lancamento_mav": "2032-04-26", "pronto_no_encontro": "2031-01-01", "dentro_da_vida": True}
     with pytest.raises(ValueError):
         ose._conclusoes(r, cfg)
+
+
+def test_sensibilidade_dv_ida_so_muda_as_massas():
+    """P-131: com fator 1 o fecho é o do estudo, bit a bit; com 1,08 a trajetória e as datas ficam as gravadas e o xenônio
+    da ida cresce como a razão de massas elevada ao fator (sem reotimizar), e a margem cai."""
+    sm = _solucao_que_fecha()
+    r0 = ose._verifica_uma("NEXT-C", 4, 380.0, sm)
+    r1 = ose._verifica_uma("NEXT-C", 4, 380.0, sm, fator_dv_ida=1.0)
+    assert {k: x for k, x in r0.items() if k != "historico"} == {k: x for k, x in r1.items() if k != "historico"}
+    s = ose._verifica_uma("NEXT-C", 4, 380.0, sm, fator_dv_ida=1.08)
+    for k in ("partida_terra", "chegada_marte", "pronto_no_encontro", "dv_ida_km_s", "c3_km2_s2"):
+        assert s[k] == r0[k], k
+    assert s["xenonio_ida_kg"] > r0["xenonio_ida_kg"] and s["xenonio_kg"] > r0["xenonio_kg"]
+    assert s["margem_falcon_heavy"] < r0["margem_falcon_heavy"]

@@ -132,5 +132,6 @@
 | P-128 | newton_de_kepler_com_intervalo | tol: 1e-13; residuo_relativo_no_intervalo_esgotado: 1e-12 | adimensional (passo relativo a max(1, abs(χ)); resíduo relativo à soma dos módulos dos termos) | NÃO VALIDADA | src/orbital/kepler.py (propagar e propagar_lote; por eles, orbital.sims_flanagan e quem propaga por Kepler) |
 | P-129 | concordancia_de_massa_e_inercia_entre_versoes_do_cad | massa_relativa: 0.0001; inercia_relativa: 0.0001 | adimensional (massa: abs(Δm) ≤ massa_relativa · m; inércia: max abs(ΔI_ij) ≤ inercia_relativa · max abs(I_ij), com m e I do modelo atual, de 13 algarismos) | NÃO VALIDADA | tools/conferencia_onshape.py (massa do modelo atual contra a do arquivo compilado no Onshape) e tools/encaixe_coifas.py (massa e inércia com 6 contra 13 algarismos): só o sim/não vai para os arquivos comparados pelo CI; as diferenças vão para os diagnósticos (issue #82) |
 | P-130 | aquecimento_eletrico_do_mav_pelo_lander | fracao_da_energia_eletrica_que_vira_calor_no_mav: 1.0 | adimensional | NÃO VALIDADA | tools/aquecimento_mav_lander.py, results/familia1/aquecimento_mav_lander.md |
+| P-131 | sensibilidade_dv_ida | fator_dv_ida: 1.08 | adimensional (multiplica o Δv do trecho heliocêntrico da ida) | NÃO VALIDADA | config/orbitador_so_eletrico.yaml (sensibilidade_dv_ida), tools/orbitador_so_eletrico.py, results/familia1/diagnostico_orbitador_so_eletrico.md |
 
-Total: 130 premissas, 130 com status NÃO VALIDADA. Justificativas em config/premissas.yaml.
+Total: 131 premissas, 131 com status NÃO VALIDADA. Justificativas em config/premissas.yaml.

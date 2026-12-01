@@ -348,7 +348,7 @@ def _capacidade(e):
     return cap, cap_objetivo, lim_dla, max(lan["c3"]["pontos"])
 
 
-def fecho(nome, n, h, e=None, chutes=None, com_prazo=True, verificar=False):
+def fecho(nome, n, h, e=None, chutes=None, com_prazo=True, verificar=False, fator_dv_ida=1.0):
     """Fecho de massa e linha do tempo do orbitador só elétrico com n propulsores ativos e encontro a h km. Com
     `com_prazo`, a ida tem a restrição de ficar pronta no encontro até o último lançamento do MAV; sem ela, a data sai
     livre e o "pronto antes" é conferido depois.
@@ -356,7 +356,10 @@ def fecho(nome, n, h, e=None, chutes=None, com_prazo=True, verificar=False):
     Com `verificar` (decisão do Fabio, 2026-11-24: verificar, não reotimizar), `chutes` é uma solução gravada e nada é
     otimizado: os dois trechos são propagados como gravados (sf.avaliar) e o fecho de massa é feito uma vez, com as razões
     de massas deles; a verificação (resíduo, desigualdades e limites dentro do resíduo aceito da P-118; descasamento do
-    fecho de massa dentro da P-125) vai em "verificacao"."""
+    fecho de massa dentro da P-125) vai em "verificacao".
+
+    `fator_dv_ida` multiplica o Δv do trecho heliocêntrico da ida no fecho de massa (no expoente da razão de massas, como a
+    margem da P-014), sem mudar a trajetória: é a sensibilidade da P-131 (diagnóstico); 1 no estudo."""
     e = e or _entradas()
     oc = _oc()
     ms = e["se"]["missao"]
@@ -442,7 +445,7 @@ def fecho(nome, n, h, e=None, chutes=None, com_prazo=True, verificar=False):
         si = _avaliada(pi, ida0, extra) if verificar else _resolve(pi, obj_ida, {**ida0, "mf": m_chegada}, oc, ineq_extra=extra)
         ida0 = si
         # margem de Δv (P-014) no logaritmo da razão de massas
-        razao_ida = (si["m0"] / si["mf"]) ** f
+        razao_ida = (si["m0"] / si["mf"]) ** (f * fator_dv_ida)
         chegada_et = si["t0"] + si["tof"]
         # ---- Marte e retorno, de trás para a frente
         t_d, _ = espiral(e["hill"], r_e, m_chegada)
@@ -533,6 +536,7 @@ def fecho(nome, n, h, e=None, chutes=None, com_prazo=True, verificar=False):
     return {"propulsor": nome, "n_ativos": n, "altitude_km": h, "n_instalados": inst, "reservas": reservas,
             "potencia_kw": se0.potencia_total_w / 1e3, "vida_kg": vida, "xenonio_kg": px,
             "xenonio_por_propulsor_kg": px / (inst - reservas), "dentro_da_vida": px / (inst - reservas) <= vida,
+            "xenonio_ida_kg": b_desc * (razao_ida - 1), "fator_dv_ida": fator_dv_ida,
             "massa_propulsores_e_ppu_kg": inst * (se0.massa_propulsor_kg + se0.massa_ppu_kg),
             "massa_seca_eletrica_kg": se_f.massa_seca_kg(), "orbitador_kg": m0_lanc, "margem_falcon_heavy": margem,
             "c3_km2_s2": float(si["vinf0"] @ si["vinf0"]), "dla_graus": _declinacao(si["vinf0"]),
@@ -835,6 +839,7 @@ def escreve(casos, fam):
                      f"{br(vv['descasamento_m0_volta_kg'], 3)} | {br(vv['descasamento_chegada_marte_kg'], 3)} | {_sci(vv['descasamento_relativo'])} | {br(x['margem_falcon_heavy'] * 100, 2)} % | "
                      f"{x['pronto_no_encontro']} | {'**sim**' if esc == (x['origem'], x['margem_falcon_heavy']) else '—'} |")
     d += estocagem_mav(fam)
+    d += sensibilidade_dv_ida(fam)
     (SAIDA / "diagnostico_orbitador_so_eletrico.md").write_text("\n".join(d) + "\n", encoding="utf-8")
 
 
@@ -917,6 +922,65 @@ def estocagem_mav(fam):
 # soluções ficam em data/orbitador_so_eletrico/ (--salva-solucoes).
 PARCIAIS = RAIZ / "results" / "conferencia" / "orbitador_so_eletrico"
 VARIANTES = [("esquerda", False), ("esquerda", True), ("direita", False), ("direita", True)]
+
+
+def sensibilidade_dv_ida(fam):
+    """Sensibilidade do Δv da ida (P-131; decisão do Fabio, 2026-12-01: só o NEXT-C, diagnóstico fora da comparação). A
+    solução escolhida de cada configuração é refeita com o Δv do trecho heliocêntrico da ida multiplicado pelo fator, sem
+    reotimizar (fecho com verificar=True e fator_dv_ida): a trajetória e as datas ficam as gravadas, e mudam as massas, o
+    xenônio, os instalados e a margem. O efeito no prazo sai à parte: o xenônio a mais da ida, à vazão de todos os ativos
+    e com o ciclo de trabalho (P-120), como dias a mais de empuxo que atrasam a chegada (limite superior: o empuxo a mais
+    não cabe nos arcos de voo livre)."""
+    cfg = ler("config/orbitador_so_eletrico.yaml")
+    sc = cfg["sensibilidade_dv_ida"]
+    fator, nome, h = v(sc["fator"]), sc["propulsor"], float(sc["altitude_km"])
+    duty = v(cfg["operacao"]["ciclo_trabalho"])
+    e = _entradas()
+    sols = {(int(c["n_ativos"]), tn["origem"]["rotulo"]): tn["solucao"]
+            for c in ler(str(_arquivo_solucoes(nome, h).relative_to(RAIZ)))["configuracoes"] for tn in c["tentativas"] if "solucao" in tn}
+    d = ["", f"## Sensibilidade: Δv da ida × {br(fator, 2)} ({nome}, {br(h)} km; P-131)", "",
+         f"Decisão do Fabio (2026-11-26, restrita ao {nome} em 2026-12-01): diagnóstico, fora da conclusão comparada. Motivo: "
+         "no caso publicado (b), Fig. 4 esquerda com as declinações publicadas, o Δv da ida do modelo fica abaixo do publicado "
+         f"(acima, nesta página). O Δv do trecho heliocêntrico da ida é multiplicado por {br(fator, 2)} no fecho de massa (no "
+         "expoente da razão de massas, como a margem da P-014), na solução escolhida de cada configuração, **sem reotimizar**: "
+         "a trajetória e as datas ficam as gravadas. O atraso é um limite superior à parte: o xenônio a mais da ida, à vazão de "
+         "todos os ativos com o ciclo de trabalho da P-120, como dias a mais de empuxo antes da chegada. **Calculado, não "
+         "verificado; NÃO validado.**", "",
+         "| Ativos | Instalados (base → sens.) | Margem no Falcon Heavy (base → sens.) | Xe total, kg (base → sens.) | Xe da ida, kg (base → sens.) "
+         "| Xe por propulsor / vida (base → sens.) | Folga até o último lançamento do MAV, dias | Atraso (limite superior), dias "
+         "| Folga com o atraso, dias | Conclusões (base) | Conclusões (sens., com o atraso) | Descasamento do fecho (P-125) |",
+         "| -: | :- | :- | :- | :- | :- | -: | -: | -: | :- | :- | :- |"]
+    for r in fam:
+        if r["propulsor"] != nome or r["altitude_km"] != h or "falha" in r:
+            continue
+        n = r["n_ativos"]
+        s = _verifica_uma(nome, n, h, sols[(n, r["origem"])], fator_dv_ida=fator)
+        if "erro" in s:
+            d.append(f"| {n} | — | — | — | — | — | — | — | — | {' / '.join(_conclusoes(r, cfg))} | {s['erro']} | — |")
+            continue
+        se0 = _sistema(nome, n, e)
+        vazao = se0.empuxo_total_n / (se0.isp_s * sf.G0 * 1e3)   # kg/s, empuxo em N e G0 em km/s²
+        atraso = (s["xenonio_ida_kg"] - r["xenonio_ida_kg"]) / vazao / duty / DIA
+        folga = (D(r["ultimo_lancamento_mav"]) - D(r["pronto_no_encontro"])).days
+        pronto = D(s["pronto_no_encontro"]) + dt.timedelta(days=math.ceil(atraso))
+        cs = _conclusoes({**s, "pronto_no_encontro": pronto.isoformat()}, cfg)
+        ver = s["verificacao"]
+        d.append(f"| {n} | {r['n_instalados']} → {s['n_instalados']} | {br(r['margem_falcon_heavy'] * 100, 1)} % → "
+                 f"{br(s['margem_falcon_heavy'] * 100, 1)} % | {br(r['xenonio_kg'])} → {br(s['xenonio_kg'])} | "
+                 f"{br(r['xenonio_ida_kg'])} → {br(s['xenonio_ida_kg'])} | {br(r['xenonio_por_propulsor_kg'] / r['vida_kg'] * 100, 1)} % → "
+                 f"{br(s['xenonio_por_propulsor_kg'] / s['vida_kg'] * 100, 1)} % | {br(folga)} | {br(atraso, 1)} | {br(folga - math.ceil(atraso))} | "
+                 f"{' / '.join(_conclusoes(r, cfg))} | {' / '.join(cs)} | {_sci(ver['descasamento_relativo'])} "
+                 f"({'dentro' if ver['descasamento_relativo'] <= v(cfg['verificacao']['descasamento_fecho_relativo_max']) else 'fora'}) |")
+    d += ["", "- **Conclusões:** converge / margem / prazo / vida, com as bandas da P-123. Na sensibilidade, o prazo usa a data "
+          "de pronto atrasada pelo limite superior.",
+          "- **Descasamento do fecho:** com o Δv maior, o xenônio e a massa seca mudam e a massa de chegada que o fecho pede se "
+          "afasta da gravada no trecho; acima da P-125, a solução gravada deixaria de ser verificada como está (seria preciso "
+          "reotimizar).",
+          "- **Lançamento do MAV:** o atraso também adia o lançamento do MAV (o mais cedo é a data de pronto) e alonga a espera "
+          "na superfície; o aquecimento do MAV pelo lander (results/familia1/aquecimento_mav_lander.md) não foi refeito com o atraso.",
+          "- **Fora do recorte:** o Δv das espirais e do resto da missão não muda; o XIPS-25 e a altitude de 814 km não entram "
+          "(decisão do Fabio, 2026-12-01; a sensibilidade do XIPS-25 de 87 kg só se ele pedir)."]
+    return d
 
 
 def blocos():
@@ -1031,11 +1095,11 @@ def _nota_fecho(r, cfg):
     return 2 if c == ["sim"] * 4 else 1 if "não" not in c else 0
 
 
-def _verifica_uma(nome, n, h, solucao):
+def _verifica_uma(nome, n, h, solucao, fator_dv_ida=1.0):
     """Uma solução gravada verificada (fecho com verificar=True), ou {"erro": ...} se a verificação falha antes do fim
     (valor não finito, massas que não convergem, xenônio acima da vida, conta impossível)."""
     try:
-        r = fecho(nome, n, h, chutes=_de_semente(solucao), verificar=True)
+        r = fecho(nome, n, h, chutes=_de_semente(solucao), verificar=True, fator_dv_ida=fator_dv_ida)
     except (RuntimeError, ValueError, ArithmeticError) as x:
         return {"erro": f"{type(x).__name__}: {x}"}
     r.pop("_chutes")
