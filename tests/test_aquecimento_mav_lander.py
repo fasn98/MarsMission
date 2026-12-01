@@ -59,7 +59,7 @@ def test_resultado_coerente_com_a_p126_e_com_os_mavs():
     hip = {c["rhus_so_com_rhu"] for c in o["casos"] if c["tipo"] == "hipergólico"}
     assert sol_m == {28} and sol_s == {24} and min(hip) >= 37 and max(hip) <= 45
     md = (RAIZ / "results" / "familia1" / "aquecimento_mav_lander.md").read_text(encoding="utf-8")
-    assert "Conflito com a P-126 a decidir" in md and "ADR 0015" in md
+    assert "Conflito com a P-126" in md and "ADR 0015" in md and "issue #86" in md
 
 
 def test_bateria_util_e_cargas_de_sobrevivencia():
