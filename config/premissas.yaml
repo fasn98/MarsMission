@@ -1629,4 +1629,7 @@ premissas:
       dá 2,376 a 2,398 km/s nos empuxos convergidos da varredura (results/familia1/diagnostico_orbitador_so_eletrico.md,
       (b)). A trajetória gravada não fecha o Δv maior; por isso as linhas saem "não verificada
       (P-125)". Reotimizar a +8 % só se o Fabio pedir, depois do artigo.
+      Acréscimo (decisão do Fabio, 2026-12-01): a razão 2,59 / (2,376 a 2,398) dá de 1,08 a 1,09, e usa-se 1,08. Com as
+      margens atuais, 1,09 não mudaria a conclusão: conferido em 2026-12-01 rodando a seção da sensibilidade com 1,09, fora
+      de results/ (os mesmos instalados e as mesmas conclusões em todas as linhas); os números com 1,09 não são versionados.
     status: NÃO VALIDADA
