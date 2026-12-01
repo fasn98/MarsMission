@@ -256,6 +256,8 @@ def relatorio(o):
            "- Acima de τ = 6, a cobertura usa a razão medida pelo Opportunity em τ = 10,8 (P-057), que ficou em silêncio depois "
            "(ADR 0015, Consequências): a tempestade acima de τ = 6 continua sendo RISCO, não coberta pelo painel.",
            "- O calor do MAV é o do modelo da P-027 (independente do tempo e de τ); a temperatura do ar na tempestade não entra.",
+           "- **Perdas de distribuição:** cabos e conversão entre a bateria e as cargas não entram, nem no MAV nem no lander "
+           "(P-130: ficam do lado do lander; pendência registrada na premissa e na issue #86).",
            "- A poeira depositada no painel durante e depois da tempestade, além da perda constante por sol, não entra.",
            f"- **Potência por RHU:** os do MAV têm a potência do inventário no ano do lançamento ({_faixa([c['rhu_w'] for c in cs], lambda x: br(x, 2))} W, [F155] p. 1); "
            f"os {o['landers'][0]['rhus_proprios']} do lander C + RHU são de {br(o['landers'][0]['rhu_proprio_w'], 1)} W (Etapa 4.1). A coluna \"RHUs da missão\" "

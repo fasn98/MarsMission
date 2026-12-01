@@ -1532,7 +1532,7 @@ premissas:
       Consequência: o lander de referência (C + RHU, ADR 0015) já usa 35 RHUs, e a missão chega a 59, acima do teto;
       dentro do teto fica só o lander C sem RHU (alternativa do ADR 0015), com os 24 RHUs no MAV. A ferramenta continua
       aplicando o teto ao MAV e mostra o total da missão. O ADR 0015 não foi alterado; o que mudaria no lander está na
-      issue #86 (decisão do Fabio depois de 2026-12-12).
+      issue #86 (o Fabio decide depois da apresentação de 2026-12-12).
     status: NÃO VALIDADA
   - id: P-127
     nome: parada_do_newton_de_kepler

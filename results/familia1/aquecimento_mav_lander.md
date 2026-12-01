@@ -159,6 +159,7 @@ Todas as configurações que fecham a 380 km; o pior caso de cada MAV e lander (
 
 - Acima de τ = 6, a cobertura usa a razão medida pelo Opportunity em τ = 10,8 (P-057), que ficou em silêncio depois (ADR 0015, Consequências): a tempestade acima de τ = 6 continua sendo RISCO, não coberta pelo painel.
 - O calor do MAV é o do modelo da P-027 (independente do tempo e de τ); a temperatura do ar na tempestade não entra.
+- **Perdas de distribuição:** cabos e conversão entre a bateria e as cargas não entram, nem no MAV nem no lander (P-130: ficam do lado do lander; pendência registrada na premissa e na issue #86).
 - A poeira depositada no painel durante e depois da tempestade, além da perda constante por sol, não entra.
 - **Potência por RHU:** os do MAV têm a potência do inventário no ano do lançamento (0,73–0,74 W, [F155] p. 1); os 35 do lander C + RHU são de 1,0 W (Etapa 4.1). A coluna "RHUs da missão" soma unidades de potências diferentes. Com RHUs novos de ~1 W ([F153] p. 9), o MAV precisaria de menos unidades (a conta não está nesta ferramenta).
 - **Sólido sem margem, no limite:** o calor cabe nos 24 RHUs por uma folga de 0,0029–0,2429 W; o elétrico aparece como 0,0 W.
