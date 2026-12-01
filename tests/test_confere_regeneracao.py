@@ -261,9 +261,10 @@ def test_conferir_dependencias_pega_a_leitura_da_issue_77(cr):
     assert cr.conferir_dependencias(es, ps) == []
     sem = copy.deepcopy(ps)
     sem["se_verifica"]["depende_de"].remove("inerte_solido")
+    # a ferramenta do aquecimento do MAV (2026-11-30), na mesma parte, também lê o sólido
     assert cr.conferir_dependencias(es, sem) == [
-        "se_verifica: tools/orbitador_so_eletrico.py --verifica lê results/familia1/inerte_solido.yaml, gravado pela parte "
-        "inerte_solido, que não está em depende_de"]
+        f"se_verifica: tools/{f} lê results/familia1/inerte_solido.yaml, gravado pela parte inerte_solido, que não está em "
+        "depende_de" for f in ("orbitador_so_eletrico.py --verifica", "aquecimento_mav_lander.py")]
 
 
 def _wf(cr):

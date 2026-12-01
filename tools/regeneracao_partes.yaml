@@ -35,7 +35,7 @@ partes:
     ferramentas: ["orbitador_so_eletrico --caso-publicado"]
   se_verifica:
     depende_de: [base, mav_familia1, se_caso_publicado, inerte_solido]   # inerte_solido: aquecimento do sólido (issue #77)
-    ferramentas: ["orbitador_so_eletrico --verifica"]
+    ferramentas: ["orbitador_so_eletrico --verifica", aquecimento_mav_lander]   # aquecimento: portão da Etapa 2 (2026-11-30)
   comparacao:
     depende_de: [base, subida_mav, mav_familia1, ruido_subida, familia1_465, inerte_solido, se_caso_publicado, se_verifica]
     ferramentas: [opcoes_arquitetura]
