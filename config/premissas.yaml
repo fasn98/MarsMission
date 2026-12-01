@@ -1528,6 +1528,11 @@ premissas:
       results/familia1/inerte_solido.yaml): com 24, o MAV sólido com a margem da P-014 (28 RHUs; 29 nas configurações de
       2032) não se mantém só com RHUs; sem margem, cabe no limite (24), exceto nas duas configurações de 2032 (25); o
       hipergólico (37 a 45) não cabe. O calor que falta vem do lander, em eletricidade (tools/aquecimento_mav_lander.py).
+      ALCANCE (decisão do Fabio, 2026-12-01): a MISSÃO INTEIRA, porque a base são alocações por missão ([F156]).
+      Consequência: o lander de referência (C + RHU, ADR 0015) já usa 35 RHUs, e a missão chega a 59, acima do teto;
+      dentro do teto fica só o lander C sem RHU (alternativa do ADR 0015), com os 24 RHUs no MAV. A ferramenta continua
+      aplicando o teto ao MAV e mostra o total da missão. O ADR 0015 não foi alterado; o que mudaria no lander está na
+      issue #86 (decisão do Fabio depois de 2026-12-12).
     status: NÃO VALIDADA
   - id: P-127
     nome: parada_do_newton_de_kepler
@@ -1599,4 +1604,8 @@ premissas:
       perde para fora do MAV são tomados como zero. Uma perda maior aumenta a demanda elétrica do MAV na mesma proporção; no
       sólido o elétrico é de poucos watts, mas no hipergólico na tempestade ele é uma parte grande da carga de sobrevivência
       do lander (results/familia1/aquecimento_mav_lander.md).
+      Aprovada pelo Fabio em 2026-12-01 como NÃO VALIDADA: toda a energia elétrica entregue ao MAV vira calor nele; as
+      perdas de distribuição (cabos, conversão) ficam do lado do lander. PENDÊNCIA: a conta não tem essas perdas em lugar
+      nenhum; a demanda do lander da Etapa 4.1 (P-032, P-056) não tem perda de distribuição, e o fator de recarga
+      (P-029) é só o da bateria. Sem fonte para o valor da perda.
     status: NÃO VALIDADA
