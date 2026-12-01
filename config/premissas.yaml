@@ -1615,4 +1615,9 @@ premissas:
       trabalho da P-120, como dias de empuxo antes da chegada, supondo (sem demonstração) que esse empuxo, depois da
       trajetória gravada, entrega o Δv que falta sem mudar a geometria. Solução com o descasamento acima da P-125: "não
       verificada (P-125)" (a trajetória gravada não fecha o Δv maior; seria preciso reotimizar).
+      Aprovada pelo Fabio em 2026-12-01 como NÃO VALIDADA: o fator 1,08 e o método por escala, sem reotimizar. Origem do
+      fator: Joffre 2018 ([F121], Fig. 4 esquerda) publica 2,59 km/s na ida; o modelo, com as declinações publicadas impostas,
+      dá 2,376 a 2,398 km/s nos empuxos convergidos da varredura (results/familia1/diagnostico_orbitador_so_eletrico.md,
+      (b)). A trajetória gravada não fecha o Δv maior; por isso as linhas saem "não verificada
+      (P-125)". Reotimizar a +8 % só se o Fabio pedir, depois do artigo.
     status: NÃO VALIDADA
