@@ -156,7 +156,9 @@ def test_viabilizar_acha_ponto_continuo():
 
 
 def test_config_fora_do_catalogo():
-    """O NEXT-C fica fora do catálogo (ADR 0013, item 4) até a decisão do Fabio; a vida de cada propulsor tem fonte."""
+    """O NEXT-C entrou no catálogo com ressalva no portão de 2026-11-30 (adendo ao ADR 0013), mas os dados dele ficam em
+    config/orbitador_so_eletrico.yaml: config/eletrica.yaml segue com o catálogo da Etapa 3.3, para não mudar aquela etapa.
+    A vida de cada propulsor tem fonte."""
     assert "NEXT-C" not in ler("config/eletrica.yaml")["propulsores"]
     cfg = ler("config/orbitador_so_eletrico.yaml")
     for nome in ("XIPS-25", "NEXT-C"):

@@ -54,3 +54,44 @@ decisão deste ADR não muda. Números de [`results/etapa7.2/rotas_mav.md`](../.
 | Híbrido c2 | 380 e 814 | 48 853 a 65 793 | −82,9 a −77,0 % | em órbita de 2030-03-26 a 2030-04-09, depois do último lançamento do MAV (2030-03-06); a subida cruza a conjunção |
 | Só elétrico, XIPS-25 | 380 e 814 | 7 947 a 9 420 | +19,2 a +41,2 % | exigiria outra missão de referência |
 
+
+## Adendo (2026-11-30): portão da Etapa 2: orbitador só elétrico da família 1 com NEXT-C
+Decisão do Fabio no portão da Etapa 2 do plano (issue #68), antecipada de 04/12 para 30/11/2026. O texto acima fica como
+estava; a decisão de 2026-10-28 continua valendo para a missão de referência química (ADR 0003). Este adendo vale para a
+família 1 (MAV sólido, encontro a 380 km). Números de `results/familia1/orbitador_so_eletrico.md` e de
+`results/familia1/diagnostico_orbitador_so_eletrico.md`. **Calculado, NÃO validado**: as margens são limites inferiores
+de um otimizador local, e a vida dos propulsores é a dos testes em solo citados, aplicada pela P-121 (NÃO VALIDADA).
+
+### Decisão
+1. **Propulsor de referência do orbitador só elétrico: NEXT-C.** O orbitador só elétrico fecha a 380 km com o NEXT-C:
+   - existe trajetória verificada que fecha com **3 a 7 propulsores ativos** (4 a 8 instalados, com o rodízio da P-121);
+   - **margem no Falcon Heavy (descartável) de pelo menos 85 %** (7 ativos) a 216 % (3 ativos);
+   - **xenônio por propulsor de 345 a 473 kg, ou 37,6 a 51,6 % da vida demonstrada de 918 kg** ([F277] p. 2, teste de
+     longa duração do NEXT, propulsor de engenharia; [F276] p. 7 dá "a conservative minimum" de 700 kg para o NEXT-C).
+2. **Alternativa registrada: XIPS-25, com a vida de 158 kg.** Fecha a 380 km com 4 a 12 ativos (margem de pelo menos
+   45 % a 173 %), mas cada propulsor trabalha a **94,8 a 99,6 % da vida de 158 kg** (150 a 157 kg de xenônio por
+   propulsor). Essa vida vem de um teste com perfil de GEO, só 44 kg dele em alta potência ([F274] p. 4, Tab. 3). Com a
+   vida de 87 kg a plena potência ([F275] p. 10, avaliação por modelo, não teste), o resultado é **"indeterminado"**: só
+   3 ativos têm solução verificada, e o "pronto até o último lançamento do MAV" fica na banda de ± 30 d.
+3. **Catálogo:** o NEXT-C entra no catálogo de propulsores elétricos, **com a ressalva da herança de voo limitada**
+   (item 4 da Decisão acima, que listava só NSTAR e XIPS-25). Os dados dele ficam em `config/orbitador_so_eletrico.yaml`;
+   `config/eletrica.yaml` segue com o catálogo da Etapa 3.3, para não mudar os resultados daquela etapa (a Etapa 3.3 varre
+   todos os propulsores de `config/eletrica.yaml`).
+
+### Risco: herança de voo limitada do NEXT-C
+A única operação em voo é a do DART ([F278] p. 2): o sistema foi ativado em 18/12/2021 e operou cerca de 2 h, com 21
+reciclagens; um aumento de corrente na eletrônica de potência da nave, atribuído à interferência de um arco, mostrou teste
+elétrico insuficiente entre o propulsor e a nave antes do lançamento e levou à suspensão das operações do NEXT-C. A vida
+usada (918 kg) é a de um propulsor de engenharia do NEXT em solo, não a de um NEXT-C de voo (P-121, item ii).
+
+### Por que o XIPS-25 ficou como alternativa
+- Com 94,8 a 99,6 % da vida de 158 kg usada por propulsor, não sobra folga de vida: qualquer aumento de xenônio vira
+  propulsor a mais no rodízio, cada um com a sua PPU.
+- A vida a ~4,5 kW não tem teste: com os 87 kg de [F275] p. 10, o resultado é "indeterminado".
+- A favor dele ficam o catálogo anterior e a herança de voo comercial ([F119] p. 1).
+
+### Consequências
+- A sensibilidade de +8 % no Δv da ida (aprovada em 2026-11-26) roda só para o NEXT-C; a do XIPS-25 com 87 kg passa a
+  baixa prioridade e só roda a pedido do Fabio.
+- O risco de RHUs e de energia do MAV na espera na superfície continua aberto (P-126 e a ferramenta térmica decididas no
+  mesmo portão, em PR próprio).
