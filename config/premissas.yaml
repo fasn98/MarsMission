@@ -1510,6 +1510,25 @@ premissas:
       acima do aceito da P-118. Por isso a margem no arquivo comparado ("pelo menos", P-123) é limite inferior quanto ao
       otimizador local, a menos de cerca de (1 + margem) × este valor quanto ao descasamento.
     status: NÃO VALIDADA
+  - id: P-126
+    nome: teto_de_rhus
+    valor: 24
+    unidade: RHUs (LWRHU)
+    uso: config/familia1.yaml (termico.rhu_teto), tools/aquecimento_mav_lander.py, results/familia1/aquecimento_mav_lander.md
+    justificativa: >
+      Aprovada pelo Fabio em 2026-11-30 como NÃO VALIDADA, no portão da Etapa 2 (issue #68).
+      COM FONTE: as alocações recentes de 24 LWRHUs por missão, Dragonfly ("24 Light Weight Radioisotope Heater Units") e
+      Rosalind Franklin ("24 similar heater units") ([F156]). Contexto: a oferta mais recente achada ao New Frontiers é de 20
+      ([F144] p. PS-102: "up to 20 Light Weight Radioisotope Heating Units (LWRHU)"), e a oferta da rodada de 2016 era de 43
+      ([F155] p. 2).
+      SEM FONTE: que 24 valha como teto para esta missão. Não é limite físico nem alocação a esta missão. O alcance (só o MAV
+      ou a missão inteira, com os 35 RHUs do lander da linha de base C + RHU do ADR 0015) fica para a decisão do Fabio; a
+      ferramenta aplica o teto ao MAV e mostra o total da missão.
+      Consequência registrada na decisão (results/familia1/diagnostico_orbitador_so_eletrico.md, estocagem do MAV, e
+      results/familia1/inerte_solido.yaml): com 24, o MAV sólido com a margem da P-014 (28 RHUs; 29 nas configurações de
+      2032) não se mantém só com RHUs; sem margem, cabe no limite (24), exceto nas duas configurações de 2032 (25); o
+      hipergólico (37 a 45) não cabe. O calor que falta vem do lander, em eletricidade (tools/aquecimento_mav_lander.py).
+    status: NÃO VALIDADA
   - id: P-127
     nome: parada_do_newton_de_kepler
     valor: {tol: 1.0e-13, piso: 1.0e-12, residuo_relativo_no_piso: 1.0e-12}
@@ -1567,4 +1586,17 @@ premissas:
       abaixo. Um limite absoluto único, como 0,01 kg, não serve: no lander, a diferença já é de 0,015 kg. A alternativa de
       2e-5 deixaria folga abaixo de 5 vezes (decisão do Fabio). Prova por mutação (PR #83): +0,6 kg na massa do orbitador
       passa, +0,7 kg reprova.
+    status: NÃO VALIDADA
+  - id: P-130
+    nome: aquecimento_eletrico_do_mav_pelo_lander
+    valor: {fracao_da_energia_eletrica_que_vira_calor_no_mav: 1.0}
+    unidade: adimensional
+    uso: tools/aquecimento_mav_lander.py, results/familia1/aquecimento_mav_lander.md
+    justificativa: >
+      Proposta em 2026-11-30 para a aprovação do Fabio (portão da Etapa 2, risco térmico, opção 1). NÃO VALIDADA.
+      O calor do MAV que os RHUs não cobrem (P-126) vem do lander em eletricidade. Um aquecedor resistivo converte toda a
+      potência elétrica que recebe em calor (física); SEM FONTE: a perda no cabo do lander ao MAV e o calor que o aquecedor
+      perde para fora do MAV são tomados como zero. Uma perda maior aumenta a demanda elétrica do MAV na mesma proporção; no
+      sólido o elétrico é de poucos watts, mas no hipergólico na tempestade ele é uma parte grande da carga de sobrevivência
+      do lander (results/familia1/aquecimento_mav_lander.md).
     status: NÃO VALIDADA

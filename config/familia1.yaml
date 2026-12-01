@@ -37,6 +37,9 @@ termico:
   rhu_queda_w_ano: {valor: 0.01, fonte: "[F155] p. 1: \"this thermal power will continue to decrease by about one-hundreth of a watt per year\""}
   rhu_ano_referencia: {valor: 2014, fonte: "[F155] p. 1: \"As of September 2014\""}
   rhu_teto_new_frontiers: {valor: 43, fonte: "[F155] p. 2: \"Proposing teams have been offered the chance to use up to 43 RHUs from the existing U.S. inventory\" (teto oferecido ao edital do New Frontiers, não o tamanho do inventário)"}
+  # Teto de RHUs da missão para o MAV (decisão do Fabio, 2026-11-30): RHUs até o teto e o resto do calor elétrico, pelo
+  # lander (tools/aquecimento_mav_lander.py). P-126.
+  rhu_teto: {valor: 24, premissa: P-126}
   envelhecimento_solido:
     - "[F263] PDF p. 1: \"The test plan includes propellant aging first at high vacuum conditions, representative of the Mars transit, followed by an additional year at simulated Mars surface conditions.\""
     - "[F263] PDF p. 2: \"The project has also completed the first of three phases of propellant aging\""

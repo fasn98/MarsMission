@@ -1043,9 +1043,18 @@ def _verifica_uma(nome, n, h, solucao):
 
 
 def verifica():
+    """Verifica as soluções gravadas (familia) e grava o relatório e o diagnóstico."""
+    fam = familia()
+    casos = ler("results/conferencia/orbitador_so_eletrico/caso_publicado.yaml")["casos"]
+    SAIDA.mkdir(parents=True, exist_ok=True)
+    escreve(casos, fam)
+
+
+def familia():
     """Verifica as soluções gravadas, sem reotimizar (decisão do Fabio, 2026-11-24): por configuração, cada solução é
     propagada (fecho com verificar=True) e fica a melhor das verificadas (_nota_fecho, depois a maior margem), com a
-    origem. Sem solução verificada: "nenhuma solução verificada" (o que não demonstra inviabilidade)."""
+    origem. Sem solução verificada: "nenhuma solução verificada" (o que não demonstra inviabilidade). Também usada por
+    tools/aquecimento_mav_lander.py (datas de lançamento do MAV de cada configuração)."""
     cfg = ler("config/orbitador_so_eletrico.yaml")
     ms = cfg["missao"]
     t_ini = time.perf_counter()
@@ -1072,9 +1081,7 @@ def verifica():
                     fam.append({"propulsor": nome, "n_ativos": n, "altitude_km": float(h), "falha": "nenhuma solução verificada",
                                 "situacao": "nenhuma solução verificada", **base})
     print(f"verificação: {sum(len(r['candidatas']) for r in fam)} soluções em {time.perf_counter() - t_ini:.1f} s", flush=True)
-    casos = ler("results/conferencia/orbitador_so_eletrico/caso_publicado.yaml")["casos"]
-    SAIDA.mkdir(parents=True, exist_ok=True)
-    escreve(casos, fam)
+    return fam
 
 
 def main():

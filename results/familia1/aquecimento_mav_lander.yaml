@@ -1,0 +1,3545 @@
+gerado_por: tools/aquecimento_mav_lander.py
+natureza: calculado, não verificado (sem caso publicado comparável); NÃO validado
+pouso: '2029-09-20'
+ultimo_lancamento_mav: '2031-02-18'
+sois_simulados: 503
+rhu_teto: 24.0
+estacao_tempestades_ls:
+- 180
+- 340
+tau_claro: 0.4
+tau_tempestade: 8.5
+fator_recarga: 1.125
+fator_p059: 1.2581311717881376
+razao_opportunity_tau_10_8: 0.03374233128834356
+landers:
+- nome: C + RHU (linha de base, ADR 0015)
+  area_m2: 32.79453100719549
+  bateria_kg: 105.02873472491271
+  bateria_util_wh: 2572.132278977454
+  rhus_proprios: 35
+  rhu_proprio_w: 1.0
+  sobrevivencia_sem_mav_wh_sol: 503.2994049359048
+- nome: C sem RHU (alternativa, ADR 0015)
+  area_m2: 46.76018857442126
+  bateria_kg: 105.02873472491271
+  bateria_util_wh: 2572.132278977454
+  rhus_proprios: 0
+  rhu_proprio_w: null
+  sobrevivencia_sem_mav_wh_sol: 1356.5236274023744
+configuracoes:
+- propulsor: NEXT-C
+  n_ativos: 3
+  lancamento_mav: '2031-01-02'
+- propulsor: NEXT-C
+  n_ativos: 4
+  lancamento_mav: '2030-12-07'
+- propulsor: NEXT-C
+  n_ativos: 5
+  lancamento_mav: '2030-11-06'
+- propulsor: NEXT-C
+  n_ativos: 6
+  lancamento_mav: '2030-12-05'
+- propulsor: NEXT-C
+  n_ativos: 7
+  lancamento_mav: '2030-12-11'
+- propulsor: XIPS-25
+  n_ativos: 4
+  lancamento_mav: '2031-02-18'
+- propulsor: XIPS-25
+  n_ativos: 5
+  lancamento_mav: '2030-11-09'
+- propulsor: XIPS-25
+  n_ativos: 6
+  lancamento_mav: '2030-11-24'
+- propulsor: XIPS-25
+  n_ativos: 7
+  lancamento_mav: '2030-11-21'
+- propulsor: XIPS-25
+  n_ativos: 8
+  lancamento_mav: '2030-11-14'
+- propulsor: XIPS-25
+  n_ativos: 9
+  lancamento_mav: '2030-12-31'
+- propulsor: XIPS-25
+  n_ativos: 10
+  lancamento_mav: '2030-10-30'
+- propulsor: XIPS-25
+  n_ativos: 11
+  lancamento_mav: '2030-11-10'
+- propulsor: XIPS-25
+  n_ativos: 12
+  lancamento_mav: '2030-11-16'
+casos:
+- propulsor: NEXT-C
+  n_ativos: 3
+  lancamento_mav: '2031-01-02'
+  dias_na_superficie: 469
+  sois: 458
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.73
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.7823037604707963
+  eletrico_mav_kwh: 31.423735427273417
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.0623119848639293
+    sol: 457
+    data: '2031-01-02'
+    ls: 82.38540838119746
+    bateria_margem: 0.3856191419664723
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 3.7105411389167715
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 2.74407791853837
+    cobertura_tau_10_8: 0.6932314672379628
+    bateria_margem: 7.994881939604632
+- propulsor: NEXT-C
+  n_ativos: 3
+  lancamento_mav: '2031-01-02'
+  dias_na_superficie: 469
+  sois: 458
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.73
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.7823037604707963
+  eletrico_mav_kwh: 31.423735427273417
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 1.9405542433391592
+    sol: 457
+    data: '2031-01-02'
+    ls: 82.38540838119746
+    bateria_margem: 0.3856191419664723
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.695365306112064
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.142356350873364
+    cobertura_tau_10_8: 0.39666611346654046
+    bateria_margem: 2.6096697585305355
+- propulsor: NEXT-C
+  n_ativos: 3
+  lancamento_mav: '2031-01-02'
+  dias_na_superficie: 469
+  sois: 458
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.73
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.1027396493560433
+    sol: 457
+    data: '2031-01-02'
+    ls: 82.38540838119746
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 4.352691477164022
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 3.2544780680987575
+    cobertura_tau_10_8: 0.7877341598251808
+    bateria_margem: 9.221082138195714
+- propulsor: NEXT-C
+  n_ativos: 3
+  lancamento_mav: '2031-01-02'
+  dias_na_superficie: 469
+  sois: 458
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.73
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 1.9981981600903982
+    sol: 457
+    data: '2031-01-02'
+    ls: 82.38540838119746
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.8316925337648389
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.2507132779646923
+    cobertura_tau_10_8: 0.4167288453827189
+    bateria_margem: 2.792241029966968
+- propulsor: NEXT-C
+  n_ativos: 3
+  lancamento_mav: '2031-01-02'
+  dias_na_superficie: 469
+  sois: 458
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.73
+  rhus_so_com_rhu: 45
+  rhus_mav: 24
+  eletrico_mav_w: 15.007346480427518
+  eletrico_mav_kwh: 169.49511119755653
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 0.9016648546017072
+    sol: 457
+    data: '2031-01-02'
+    ls: 82.38540838119746
+    bateria_margem: 0.2815561313638293
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.0845892591299573
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.4517231019289816
+    cobertura_tau_10_8: 0.45394664325654294
+    bateria_margem: 4.890091053196237
+- propulsor: NEXT-C
+  n_ativos: 3
+  lancamento_mav: '2031-01-02'
+  dias_na_superficie: 469
+  sois: 458
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.73
+  rhus_so_com_rhu: 45
+  rhus_mav: 24
+  eletrico_mav_w: 15.007346480427518
+  eletrico_mav_kwh: 169.49511119755653
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 1.711495010769164
+    sol: 457
+    data: '2031-01-02'
+    ls: 82.38540838119746
+    bateria_margem: 0.2815561313638293
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.2247522203954384
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.7682991013039413
+    cobertura_tau_10_8: 0.3274078710923439
+    bateria_margem: 1.9794183341214193
+- propulsor: NEXT-C
+  n_ativos: 3
+  lancamento_mav: '2031-01-02'
+  dias_na_superficie: 469
+  sois: 458
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.73
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.281425222740964
+  eletrico_mav_kwh: 104.82573999687321
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 0.9736742332528077
+    sol: 457
+    data: '2031-01-02'
+    ls: 82.38540838119746
+    bateria_margem: 0.32827981455416233
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.6794491363416
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.9245353893522315
+    cobertura_tau_10_8: 0.5414897881562923
+    bateria_margem: 6.025989076020186
+- propulsor: NEXT-C
+  n_ativos: 3
+  lancamento_mav: '2031-01-02'
+  dias_na_superficie: 469
+  sois: 458
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.73
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.281425222740964
+  eletrico_mav_kwh: 104.82573999687321
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 1.8141698172517926
+    sol: 457
+    data: '2031-01-02'
+    ls: 82.38540838119746
+    bateria_margem: 0.32827981455416233
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.4228938539208724
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.9257879529980158
+    cobertura_tau_10_8: 0.35656758146934536
+    bateria_margem: 2.244772295909359
+- propulsor: NEXT-C
+  n_ativos: 4
+  lancamento_mav: '2030-12-07'
+  dias_na_superficie: 443
+  sois: 433
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.74
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.542303760470798
+  eletrico_mav_kwh: 27.14583000222139
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.2026846700046137
+    sol: 432
+    data: '2030-12-07'
+    ls: 71.024451040806
+    bateria_margem: 0.38783150478863404
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 3.7597971968810677
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 2.783228095458548
+    cobertura_tau_10_8: 0.7004802839505155
+    bateria_margem: 8.088937465951451
+- propulsor: NEXT-C
+  n_ativos: 4
+  lancamento_mav: '2030-12-07'
+  dias_na_superficie: 443
+  sois: 433
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.74
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.542303760470798
+  eletrico_mav_kwh: 27.14583000222139
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.1407050924681217
+    sol: 432
+    data: '2030-12-07'
+    ls: 71.024451040806
+    bateria_margem: 0.38783150478863404
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.7066053535138632
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.1512902741826676
+    cobertura_tau_10_8: 0.398320266210861
+    bateria_margem: 2.624722582390337
+- propulsor: NEXT-C
+  n_ativos: 4
+  lancamento_mav: '2030-12-07'
+  dias_na_superficie: 443
+  sois: 433
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.74
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.2421394397838577
+    sol: 432
+    data: '2030-12-07'
+    ls: 71.024451040806
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 4.352691477164022
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 3.2544780680987575
+    cobertura_tau_10_8: 0.7877341598251808
+    bateria_margem: 9.221082138195714
+- propulsor: NEXT-C
+  n_ativos: 4
+  lancamento_mav: '2030-12-07'
+  dias_na_superficie: 443
+  sois: 433
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.74
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.1969618041324246
+    sol: 432
+    data: '2030-12-07'
+    ls: 71.024451040806
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.8316925337648389
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.2507132779646923
+    cobertura_tau_10_8: 0.4167288453827189
+    bateria_margem: 2.792241029966968
+- propulsor: NEXT-C
+  n_ativos: 4
+  lancamento_mav: '2030-12-07'
+  dias_na_superficie: 443
+  sois: 433
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.74
+  rhus_so_com_rhu: 44
+  rhus_mav: 24
+  eletrico_mav_w: 14.76734648042752
+  eletrico_mav_kwh: 157.68055862347157
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.0308401884539862
+    sol: 432
+    data: '2030-12-07'
+    ls: 71.024451040806
+    bateria_margem: 0.28344843922788665
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.1056342163207598
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.4684502585742556
+    cobertura_tau_10_8: 0.45704374529240266
+    bateria_margem: 4.930276861954258
+- propulsor: NEXT-C
+  n_ativos: 4
+  lancamento_mav: '2030-12-07'
+  dias_na_superficie: 443
+  sois: 433
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.74
+  rhus_so_com_rhu: 44
+  rhus_mav: 24
+  eletrico_mav_w: 14.76734648042752
+  eletrico_mav_kwh: 157.68055862347157
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 1.8956800801873261
+    sol: 432
+    data: '2030-12-07'
+    ls: 71.024451040806
+    bateria_margem: 0.28344843922788665
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.2324043104703941
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.7743812096298006
+    cobertura_tau_10_8: 0.3285339985315618
+    bateria_margem: 1.989666116887816
+- propulsor: NEXT-C
+  n_ativos: 4
+  lancamento_mav: '2030-12-07'
+  dias_na_superficie: 443
+  sois: 433
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.74
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.041425222740965
+  eletrico_mav_kwh: 96.5411749337426
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.107863231925263
+    sol: 432
+    data: '2030-12-07'
+    ls: 71.024451040806
+    bateria_margem: 0.33031272877866247
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.709433218715837
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.9483676280301916
+    cobertura_tau_10_8: 0.5459024254319443
+    bateria_margem: 6.083244340982305
+- propulsor: NEXT-C
+  n_ativos: 4
+  lancamento_mav: '2030-12-07'
+  dias_na_superficie: 443
+  sois: 433
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.74
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.041425222740965
+  eletrico_mav_kwh: 96.5411749337426
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.005503636941424
+    sol: 432
+    data: '2030-12-07'
+    ls: 71.024451040806
+    bateria_margem: 0.33031272877866247
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.4319724482649359
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.9330038892593837
+    cobertura_tau_10_8: 0.3579036418267421
+    bateria_margem: 2.256930472531808
+- propulsor: NEXT-C
+  n_ativos: 5
+  lancamento_mav: '2030-11-06'
+  dias_na_superficie: 412
+  sois: 402
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.74
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.542303760470798
+  eletrico_mav_kwh: 25.202364112916857
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.402170976939912
+    sol: 401
+    data: '2030-11-06'
+    ls: 57.46877195955572
+    bateria_margem: 0.38783150478863404
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 3.7597971968810677
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 2.783228095458548
+    cobertura_tau_10_8: 0.7004802839505155
+    bateria_margem: 8.088937465951451
+- propulsor: NEXT-C
+  n_ativos: 5
+  lancamento_mav: '2030-11-06'
+  dias_na_superficie: 412
+  sois: 402
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.74
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.542303760470798
+  eletrico_mav_kwh: 25.202364112916857
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.4251432912721467
+    sol: 401
+    data: '2030-11-06'
+    ls: 57.46877195955572
+    bateria_margem: 0.38783150478863404
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.7066053535138632
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.1512902741826676
+    cobertura_tau_10_8: 0.398320266210861
+    bateria_margem: 2.624722582390337
+- propulsor: NEXT-C
+  n_ativos: 5
+  lancamento_mav: '2030-11-06'
+  dias_na_superficie: 412
+  sois: 402
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.74
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.445198970985627
+    sol: 401
+    data: '2030-11-06'
+    ls: 57.46877195955572
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 4.352691477164022
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 3.2544780680987575
+    cobertura_tau_10_8: 0.7877341598251808
+    bateria_margem: 9.221082138195714
+- propulsor: NEXT-C
+  n_ativos: 5
+  lancamento_mav: '2030-11-06'
+  dias_na_superficie: 412
+  sois: 402
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.74
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.4864948963649365
+    sol: 401
+    data: '2030-11-06'
+    ls: 57.46877195955572
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.8316925337648389
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.2507132779646923
+    cobertura_tau_10_8: 0.4167288453827189
+    bateria_margem: 2.792241029966968
+- propulsor: NEXT-C
+  n_ativos: 5
+  lancamento_mav: '2030-11-06'
+  dias_na_superficie: 412
+  sois: 402
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.74
+  rhus_so_com_rhu: 44
+  rhus_mav: 24
+  eletrico_mav_w: 14.76734648042752
+  eletrico_mav_kwh: 146.3916502693662
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.214763386670834
+    sol: 401
+    data: '2030-11-06'
+    ls: 57.46877195955572
+    bateria_margem: 0.28344843922788665
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.1056342163207598
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.4684502585742556
+    cobertura_tau_10_8: 0.45704374529240266
+    bateria_margem: 4.930276861954258
+- propulsor: NEXT-C
+  n_ativos: 5
+  lancamento_mav: '2030-11-06'
+  dias_na_superficie: 412
+  sois: 402
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.74
+  rhus_so_com_rhu: 44
+  rhus_mav: 24
+  eletrico_mav_w: 14.76734648042752
+  eletrico_mav_kwh: 146.3916502693662
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.1579275698661227
+    sol: 401
+    data: '2030-11-06'
+    ls: 57.46877195955572
+    bateria_margem: 0.28344843922788665
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.2324043104703941
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.7743812096298006
+    cobertura_tau_10_8: 0.3285339985315618
+    bateria_margem: 1.989666116887816
+- propulsor: NEXT-C
+  n_ativos: 5
+  lancamento_mav: '2030-11-06'
+  dias_na_superficie: 412
+  sois: 402
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.74
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.041425222740965
+  eletrico_mav_kwh: 89.62945109322062
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.2987620280114918
+    sol: 401
+    data: '2030-11-06'
+    ls: 57.46877195955572
+    bateria_margem: 0.33031272877866247
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.709433218715837
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.9483676280301916
+    cobertura_tau_10_8: 0.5459024254319443
+    bateria_margem: 6.083244340982305
+- propulsor: NEXT-C
+  n_ativos: 5
+  lancamento_mav: '2030-11-06'
+  dias_na_superficie: 412
+  sois: 402
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.74
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.041425222740965
+  eletrico_mav_kwh: 89.62945109322062
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.2776973055035232
+    sol: 401
+    data: '2030-11-06'
+    ls: 57.46877195955572
+    bateria_margem: 0.33031272877866247
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.4319724482649359
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.9330038892593837
+    cobertura_tau_10_8: 0.3579036418267421
+    bateria_margem: 2.256930472531808
+- propulsor: NEXT-C
+  n_ativos: 6
+  lancamento_mav: '2030-12-05'
+  dias_na_superficie: 441
+  sois: 431
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.74
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.542303760470798
+  eletrico_mav_kwh: 27.020445106137227
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.2145925206043775
+    sol: 430
+    data: '2030-12-05'
+    ls: 70.15163075512245
+    bateria_margem: 0.38783150478863404
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 3.7597971968810677
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 2.783228095458548
+    cobertura_tau_10_8: 0.7004802839505155
+    bateria_margem: 8.088937465951451
+- propulsor: NEXT-C
+  n_ativos: 6
+  lancamento_mav: '2030-12-05'
+  dias_na_superficie: 441
+  sois: 431
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.74
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.542303760470798
+  eletrico_mav_kwh: 27.020445106137227
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.157683939930182
+    sol: 430
+    data: '2030-12-05'
+    ls: 70.15163075512245
+    bateria_margem: 0.38783150478863404
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.7066053535138632
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.1512902741826676
+    cobertura_tau_10_8: 0.398320266210861
+    bateria_margem: 2.624722582390337
+- propulsor: NEXT-C
+  n_ativos: 6
+  lancamento_mav: '2030-12-05'
+  dias_na_superficie: 441
+  sois: 431
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.74
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.2542605853279127
+    sol: 430
+    data: '2030-12-05'
+    ls: 70.15163075512245
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 4.352691477164022
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 3.2544780680987575
+    cobertura_tau_10_8: 0.7877341598251808
+    bateria_margem: 9.221082138195714
+- propulsor: NEXT-C
+  n_ativos: 6
+  lancamento_mav: '2030-12-05'
+  dias_na_superficie: 441
+  sois: 431
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.74
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.214244778883722
+    sol: 430
+    data: '2030-12-05'
+    ls: 70.15163075512245
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.8316925337648389
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.2507132779646923
+    cobertura_tau_10_8: 0.4167288453827189
+    bateria_margem: 2.792241029966968
+- propulsor: NEXT-C
+  n_ativos: 6
+  lancamento_mav: '2030-12-05'
+  dias_na_superficie: 441
+  sois: 431
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.74
+  rhus_so_com_rhu: 44
+  rhus_mav: 24
+  eletrico_mav_w: 14.76734648042752
+  eletrico_mav_kwh: 156.95224195546476
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.0418190370769511
+    sol: 430
+    data: '2030-12-05'
+    ls: 70.15163075512245
+    bateria_margem: 0.28344843922788665
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.1056342163207598
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.4684502585742556
+    cobertura_tau_10_8: 0.45704374529240266
+    bateria_margem: 4.930276861954258
+- propulsor: NEXT-C
+  n_ativos: 6
+  lancamento_mav: '2030-12-05'
+  dias_na_superficie: 441
+  sois: 431
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.74
+  rhus_so_com_rhu: 44
+  rhus_mav: 24
+  eletrico_mav_w: 14.76734648042752
+  eletrico_mav_kwh: 156.95224195546476
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 1.91133430716277
+    sol: 430
+    data: '2030-12-05'
+    ls: 70.15163075512245
+    bateria_margem: 0.28344843922788665
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.2324043104703941
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.7743812096298006
+    cobertura_tau_10_8: 0.3285339985315618
+    bateria_margem: 1.989666116887816
+- propulsor: NEXT-C
+  n_ativos: 6
+  lancamento_mav: '2030-12-05'
+  dias_na_superficie: 441
+  sois: 431
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.74
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.041425222740965
+  eletrico_mav_kwh: 96.09525726661215
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.1192584719213943
+    sol: 430
+    data: '2030-12-05'
+    ls: 70.15163075512245
+    bateria_margem: 0.33031272877866247
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.709433218715837
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.9483676280301916
+    cobertura_tau_10_8: 0.5459024254319443
+    bateria_margem: 6.083244340982305
+- propulsor: NEXT-C
+  n_ativos: 6
+  lancamento_mav: '2030-12-05'
+  dias_na_superficie: 441
+  sois: 431
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.74
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.041425222740965
+  eletrico_mav_kwh: 96.09525726661215
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.0217515769090046
+    sol: 430
+    data: '2030-12-05'
+    ls: 70.15163075512245
+    bateria_margem: 0.33031272877866247
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.4319724482649359
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.9330038892593837
+    cobertura_tau_10_8: 0.3579036418267421
+    bateria_margem: 2.256930472531808
+- propulsor: NEXT-C
+  n_ativos: 7
+  lancamento_mav: '2030-12-11'
+  dias_na_superficie: 447
+  sois: 437
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.74
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.542303760470798
+  eletrico_mav_kwh: 27.39659979438972
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.1792705539080757
+    sol: 436
+    data: '2030-12-11'
+    ls: 72.77010296141982
+    bateria_margem: 0.38783150478863404
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 3.7597971968810677
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 2.783228095458548
+    cobertura_tau_10_8: 0.7004802839505155
+    bateria_margem: 8.088937465951451
+- propulsor: NEXT-C
+  n_ativos: 7
+  lancamento_mav: '2030-12-11'
+  dias_na_superficie: 447
+  sois: 437
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.74
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.542303760470798
+  eletrico_mav_kwh: 27.39659979438972
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.1073199989677063
+    sol: 436
+    data: '2030-12-11'
+    ls: 72.77010296141982
+    bateria_margem: 0.38783150478863404
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.7066053535138632
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.1512902741826676
+    cobertura_tau_10_8: 0.398320266210861
+    bateria_margem: 2.624722582390337
+- propulsor: NEXT-C
+  n_ativos: 7
+  lancamento_mav: '2030-12-11'
+  dias_na_superficie: 447
+  sois: 437
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.74
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.2183059270425103
+    sol: 436
+    data: '2030-12-11'
+    ls: 72.77010296141982
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 4.352691477164022
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 3.2544780680987575
+    cobertura_tau_10_8: 0.7877341598251808
+    bateria_margem: 9.221082138195714
+- propulsor: NEXT-C
+  n_ativos: 7
+  lancamento_mav: '2030-12-11'
+  dias_na_superficie: 447
+  sois: 437
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.74
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.162978712563536
+    sol: 436
+    data: '2030-12-11'
+    ls: 72.77010296141982
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.8316925337648389
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.2507132779646923
+    cobertura_tau_10_8: 0.4167288453827189
+    bateria_margem: 2.792241029966968
+- propulsor: NEXT-C
+  n_ativos: 7
+  lancamento_mav: '2030-12-11'
+  dias_na_superficie: 447
+  sois: 437
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.74
+  rhus_so_com_rhu: 44
+  rhus_mav: 24
+  eletrico_mav_w: 14.76734648042752
+  eletrico_mav_kwh: 159.13719195948514
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.0092527462778542
+    sol: 436
+    data: '2030-12-11'
+    ls: 72.77010296141982
+    bateria_margem: 0.28344843922788665
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.1056342163207598
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.4684502585742556
+    cobertura_tau_10_8: 0.45704374529240266
+    bateria_margem: 4.930276861954258
+- propulsor: NEXT-C
+  n_ativos: 7
+  lancamento_mav: '2030-12-11'
+  dias_na_superficie: 447
+  sois: 437
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.74
+  rhus_so_com_rhu: 44
+  rhus_mav: 24
+  eletrico_mav_w: 14.76734648042752
+  eletrico_mav_kwh: 159.13719195948514
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 1.8648995556305379
+    sol: 436
+    data: '2030-12-11'
+    ls: 72.77010296141982
+    bateria_margem: 0.28344843922788665
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.2324043104703941
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.7743812096298006
+    cobertura_tau_10_8: 0.3285339985315618
+    bateria_margem: 1.989666116887816
+- propulsor: NEXT-C
+  n_ativos: 7
+  lancamento_mav: '2030-12-11'
+  dias_na_superficie: 447
+  sois: 437
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.74
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.041425222740965
+  eletrico_mav_kwh: 97.4330102680035
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.0854570495515423
+    sol: 436
+    data: '2030-12-11'
+    ls: 72.77010296141982
+    bateria_margem: 0.33031272877866247
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.709433218715837
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.9483676280301916
+    cobertura_tau_10_8: 0.5459024254319443
+    bateria_margem: 6.083244340982305
+- propulsor: NEXT-C
+  n_ativos: 7
+  lancamento_mav: '2030-12-11'
+  dias_na_superficie: 447
+  sois: 437
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.74
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.041425222740965
+  eletrico_mav_kwh: 97.4330102680035
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 1.9735557090141072
+    sol: 436
+    data: '2030-12-11'
+    ls: 72.77010296141982
+    bateria_margem: 0.33031272877866247
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.4319724482649359
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.9330038892593837
+    cobertura_tau_10_8: 0.3579036418267421
+    bateria_margem: 2.256930472531808
+- propulsor: XIPS-25
+  n_ativos: 4
+  lancamento_mav: '2031-02-18'
+  dias_na_superficie: 516
+  sois: 503
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.73
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.7823037604707963
+  eletrico_mav_kwh: 34.5112203491671
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 0.8651231753367952
+    sol: 502
+    data: '2031-02-17'
+    ls: 102.76450555589719
+    bateria_margem: 0.3856191419664723
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 3.7105411389167715
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 2.74407791853837
+    cobertura_tau_10_8: 0.6932314672379628
+    bateria_margem: 7.994881939604632
+- propulsor: XIPS-25
+  n_ativos: 4
+  lancamento_mav: '2031-02-18'
+  dias_na_superficie: 516
+  sois: 503
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.73
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.7823037604707963
+  eletrico_mav_kwh: 34.5112203491671
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 1.6593919386783202
+    sol: 502
+    data: '2031-02-17'
+    ls: 102.76450555589719
+    bateria_margem: 0.3856191419664723
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.695365306112064
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.142356350873364
+    cobertura_tau_10_8: 0.39666611346654046
+    bateria_margem: 2.6096697585305355
+- propulsor: XIPS-25
+  n_ativos: 4
+  lancamento_mav: '2031-02-18'
+  dias_na_superficie: 516
+  sois: 503
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.73
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 0.901685332043632
+    sol: 502
+    data: '2031-02-17'
+    ls: 102.76450555589719
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 4.352691477164022
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 3.2544780680987575
+    cobertura_tau_10_8: 0.7877341598251808
+    bateria_margem: 9.221082138195714
+- propulsor: XIPS-25
+  n_ativos: 4
+  lancamento_mav: '2031-02-18'
+  dias_na_superficie: 516
+  sois: 503
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.73
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 1.711524208596256
+    sol: 502
+    data: '2031-02-17'
+    ls: 102.76450555589719
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.8316925337648389
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.2507132779646923
+    cobertura_tau_10_8: 0.4167288453827189
+    bateria_margem: 2.792241029966968
+- propulsor: XIPS-25
+  n_ativos: 4
+  lancamento_mav: '2031-02-18'
+  dias_na_superficie: 516
+  sois: 503
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.73
+  rhus_so_com_rhu: 45
+  rhus_mav: 24
+  eletrico_mav_w: 15.007346480427518
+  eletrico_mav_kwh: 186.14856098770943
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 0.7198363865761759
+    sol: 502
+    data: '2031-02-17'
+    ls: 102.76450555589719
+    bateria_margem: 0.2815561313638293
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.0845892591299573
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.4517231019289816
+    cobertura_tau_10_8: 0.45394664325654294
+    bateria_margem: 4.890091053196237
+- propulsor: XIPS-25
+  n_ativos: 4
+  lancamento_mav: '2031-02-18'
+  dias_na_superficie: 516
+  sois: 503
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.73
+  rhus_so_com_rhu: 45
+  rhus_mav: 24
+  eletrico_mav_w: 15.007346480427518
+  eletrico_mav_kwh: 186.14856098770943
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 1.4522342989386923
+    sol: 502
+    data: '2031-02-17'
+    ls: 102.76450555589719
+    bateria_margem: 0.2815561313638293
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.2247522203954384
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.7682991013039413
+    cobertura_tau_10_8: 0.3274078710923439
+    bateria_margem: 1.9794183341214193
+- propulsor: XIPS-25
+  n_ativos: 4
+  lancamento_mav: '2031-02-18'
+  dias_na_superficie: 516
+  sois: 503
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.73
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.281425222740964
+  eletrico_mav_kwh: 115.12521226730836
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 0.7849605588398751
+    sol: 502
+    data: '2031-02-17'
+    ls: 102.76450555589719
+    bateria_margem: 0.32827981455416233
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.6794491363416
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.9245353893522315
+    cobertura_tau_10_8: 0.5414897881562923
+    bateria_margem: 6.025989076020186
+- propulsor: XIPS-25
+  n_ativos: 4
+  lancamento_mav: '2031-02-18'
+  dias_na_superficie: 516
+  sois: 503
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.73
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.281425222740964
+  eletrico_mav_kwh: 115.12521226730836
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 1.545091811526249
+    sol: 502
+    data: '2031-02-17'
+    ls: 102.76450555589719
+    bateria_margem: 0.32827981455416233
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.4228938539208724
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.9257879529980158
+    cobertura_tau_10_8: 0.35656758146934536
+    bateria_margem: 2.244772295909359
+- propulsor: XIPS-25
+  n_ativos: 5
+  lancamento_mav: '2030-11-09'
+  dias_na_superficie: 415
+  sois: 405
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.74
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.542303760470798
+  eletrico_mav_kwh: 25.390441457043103
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.3814959790104413
+    sol: 404
+    data: '2030-11-09'
+    ls: 58.78503425310389
+    bateria_margem: 0.38783150478863404
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 3.7597971968810677
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 2.783228095458548
+    cobertura_tau_10_8: 0.7004802839505155
+    bateria_margem: 8.088937465951451
+- propulsor: XIPS-25
+  n_ativos: 5
+  lancamento_mav: '2030-11-09'
+  dias_na_superficie: 415
+  sois: 405
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.74
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.542303760470798
+  eletrico_mav_kwh: 25.390441457043103
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.395663778308668
+    sol: 404
+    data: '2030-11-09'
+    ls: 58.78503425310389
+    bateria_margem: 0.38783150478863404
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.7066053535138632
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.1512902741826676
+    cobertura_tau_10_8: 0.398320266210861
+    bateria_margem: 2.624722582390337
+- propulsor: XIPS-25
+  n_ativos: 5
+  lancamento_mav: '2030-11-09'
+  dias_na_superficie: 415
+  sois: 405
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.74
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.4241536398465948
+    sol: 404
+    data: '2030-11-09'
+    ls: 58.78503425310389
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 4.352691477164022
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 3.2544780680987575
+    cobertura_tau_10_8: 0.7877341598251808
+    bateria_margem: 9.221082138195714
+- propulsor: XIPS-25
+  n_ativos: 5
+  lancamento_mav: '2030-11-09'
+  dias_na_superficie: 415
+  sois: 405
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.74
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.4564873425915237
+    sol: 404
+    data: '2030-11-09'
+    ls: 58.78503425310389
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.8316925337648389
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.2507132779646923
+    cobertura_tau_10_8: 0.4167288453827189
+    bateria_margem: 2.792241029966968
+- propulsor: XIPS-25
+  n_ativos: 5
+  lancamento_mav: '2030-11-09'
+  dias_na_superficie: 415
+  sois: 405
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.74
+  rhus_so_com_rhu: 44
+  rhus_mav: 24
+  eletrico_mav_w: 14.76734648042752
+  eletrico_mav_kwh: 147.4841252713764
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.195701367824857
+    sol: 404
+    data: '2030-11-09'
+    ls: 58.78503425310389
+    bateria_margem: 0.28344843922788665
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.1056342163207598
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.4684502585742556
+    cobertura_tau_10_8: 0.45704374529240266
+    bateria_margem: 4.930276861954258
+- propulsor: XIPS-25
+  n_ativos: 5
+  lancamento_mav: '2030-11-09'
+  dias_na_superficie: 415
+  sois: 405
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.74
+  rhus_so_com_rhu: 44
+  rhus_mav: 24
+  eletrico_mav_w: 14.76734648042752
+  eletrico_mav_kwh: 147.4841252713764
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.1307479283688413
+    sol: 404
+    data: '2030-11-09'
+    ls: 58.78503425310389
+    bateria_margem: 0.28344843922788665
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.2324043104703941
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.7743812096298006
+    cobertura_tau_10_8: 0.3285339985315618
+    bateria_margem: 1.989666116887816
+- propulsor: XIPS-25
+  n_ativos: 5
+  lancamento_mav: '2030-11-09'
+  dias_na_superficie: 415
+  sois: 405
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.74
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.041425222740965
+  eletrico_mav_kwh: 90.29832759391628
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.278977049912211
+    sol: 404
+    data: '2030-11-09'
+    ls: 58.78503425310389
+    bateria_margem: 0.33031272877866247
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.709433218715837
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.9483676280301916
+    cobertura_tau_10_8: 0.5459024254319443
+    bateria_margem: 6.083244340982305
+- propulsor: XIPS-25
+  n_ativos: 5
+  lancamento_mav: '2030-11-09'
+  dias_na_superficie: 415
+  sois: 405
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.74
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.041425222740965
+  eletrico_mav_kwh: 90.29832759391628
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.2494868302062803
+    sol: 404
+    data: '2030-11-09'
+    ls: 58.78503425310389
+    bateria_margem: 0.33031272877866247
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.4319724482649359
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.9330038892593837
+    cobertura_tau_10_8: 0.3579036418267421
+    bateria_margem: 2.256930472531808
+- propulsor: XIPS-25
+  n_ativos: 6
+  lancamento_mav: '2030-11-24'
+  dias_na_superficie: 430
+  sois: 420
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.74
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.542303760470798
+  eletrico_mav_kwh: 26.330828177674327
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.2824775111208067
+    sol: 419
+    data: '2030-11-24'
+    ls: 65.34907161055897
+    bateria_margem: 0.38783150478863404
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 3.7597971968810677
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 2.783228095458548
+    cobertura_tau_10_8: 0.7004802839505155
+    bateria_margem: 8.088937465951451
+- propulsor: XIPS-25
+  n_ativos: 6
+  lancamento_mav: '2030-11-24'
+  dias_na_superficie: 430
+  sois: 420
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.74
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.542303760470798
+  eletrico_mav_kwh: 26.330828177674327
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.254477974192314
+    sol: 419
+    data: '2030-11-24'
+    ls: 65.34907161055897
+    bateria_margem: 0.38783150478863404
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.7066053535138632
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.1512902741826676
+    cobertura_tau_10_8: 0.398320266210861
+    bateria_margem: 2.624722582390337
+- propulsor: XIPS-25
+  n_ativos: 6
+  lancamento_mav: '2030-11-24'
+  dias_na_superficie: 430
+  sois: 420
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.74
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.3233615404845671
+    sol: 419
+    data: '2030-11-24'
+    ls: 65.34907161055897
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 4.352691477164022
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 3.2544780680987575
+    cobertura_tau_10_8: 0.7877341598251808
+    bateria_margem: 9.221082138195714
+- propulsor: XIPS-25
+  n_ativos: 6
+  lancamento_mav: '2030-11-24'
+  dias_na_superficie: 430
+  sois: 420
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.74
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.312772600278357
+    sol: 419
+    data: '2030-11-24'
+    ls: 65.34907161055897
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.8316925337648389
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.2507132779646923
+    cobertura_tau_10_8: 0.4167288453827189
+    bateria_margem: 2.792241029966968
+- propulsor: XIPS-25
+  n_ativos: 6
+  lancamento_mav: '2030-11-24'
+  dias_na_superficie: 430
+  sois: 420
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.74
+  rhus_so_com_rhu: 44
+  rhus_mav: 24
+  eletrico_mav_w: 14.76734648042752
+  eletrico_mav_kwh: 152.94650028142738
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.104407917278897
+    sol: 419
+    data: '2030-11-24'
+    ls: 65.34907161055897
+    bateria_margem: 0.28344843922788665
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.1056342163207598
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.4684502585742556
+    cobertura_tau_10_8: 0.45704374529240266
+    bateria_margem: 4.930276861954258
+- propulsor: XIPS-25
+  n_ativos: 6
+  lancamento_mav: '2030-11-24'
+  dias_na_superficie: 430
+  sois: 420
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.74
+  rhus_so_com_rhu: 44
+  rhus_mav: 24
+  eletrico_mav_w: 14.76734648042752
+  eletrico_mav_kwh: 152.94650028142738
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.00057686532781
+    sol: 419
+    data: '2030-11-24'
+    ls: 65.34907161055897
+    bateria_margem: 0.28344843922788665
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.2324043104703941
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.7743812096298006
+    cobertura_tau_10_8: 0.3285339985315618
+    bateria_margem: 1.989666116887816
+- propulsor: XIPS-25
+  n_ativos: 6
+  lancamento_mav: '2030-11-24'
+  dias_na_superficie: 430
+  sois: 420
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.74
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.041425222740965
+  eletrico_mav_kwh: 93.64271009739467
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.1842211410940435
+    sol: 419
+    data: '2030-11-24'
+    ls: 65.34907161055897
+    bateria_margem: 0.33031272877866247
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.709433218715837
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.9483676280301916
+    cobertura_tau_10_8: 0.5459024254319443
+    bateria_margem: 6.083244340982305
+- propulsor: XIPS-25
+  n_ativos: 6
+  lancamento_mav: '2030-11-24'
+  dias_na_superficie: 430
+  sois: 420
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.74
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.041425222740965
+  eletrico_mav_kwh: 93.64271009739467
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.1143788097895215
+    sol: 419
+    data: '2030-11-24'
+    ls: 65.34907161055897
+    bateria_margem: 0.33031272877866247
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.4319724482649359
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.9330038892593837
+    cobertura_tau_10_8: 0.3579036418267421
+    bateria_margem: 2.256930472531808
+- propulsor: XIPS-25
+  n_ativos: 7
+  lancamento_mav: '2030-11-21'
+  dias_na_superficie: 427
+  sois: 417
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.74
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.542303760470798
+  eletrico_mav_kwh: 26.142750833548085
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.3016911712938328
+    sol: 416
+    data: '2030-11-21'
+    ls: 64.03809642838117
+    bateria_margem: 0.38783150478863404
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 3.7597971968810677
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 2.783228095458548
+    cobertura_tau_10_8: 0.7004802839505155
+    bateria_margem: 8.088937465951451
+- propulsor: XIPS-25
+  n_ativos: 7
+  lancamento_mav: '2030-11-21'
+  dias_na_superficie: 427
+  sois: 417
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.74
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.542303760470798
+  eletrico_mav_kwh: 26.142750833548085
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.2818738339683975
+    sol: 416
+    data: '2030-11-21'
+    ls: 64.03809642838117
+    bateria_margem: 0.38783150478863404
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.7066053535138632
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.1512902741826676
+    cobertura_tau_10_8: 0.398320266210861
+    bateria_margem: 2.624722582390337
+- propulsor: XIPS-25
+  n_ativos: 7
+  lancamento_mav: '2030-11-21'
+  dias_na_superficie: 427
+  sois: 417
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.74
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.3429193581981917
+    sol: 416
+    data: '2030-11-21'
+    ls: 64.03809642838117
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 4.352691477164022
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 3.2544780680987575
+    cobertura_tau_10_8: 0.7877341598251808
+    bateria_margem: 9.221082138195714
+- propulsor: XIPS-25
+  n_ativos: 7
+  lancamento_mav: '2030-11-21'
+  dias_na_superficie: 427
+  sois: 417
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.74
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.3406591782017494
+    sol: 416
+    data: '2030-11-21'
+    ls: 64.03809642838117
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.8316925337648389
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.2507132779646923
+    cobertura_tau_10_8: 0.4167288453827189
+    bateria_margem: 2.792241029966968
+- propulsor: XIPS-25
+  n_ativos: 7
+  lancamento_mav: '2030-11-21'
+  dias_na_superficie: 427
+  sois: 417
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.74
+  rhus_so_com_rhu: 44
+  rhus_mav: 24
+  eletrico_mav_w: 14.76734648042752
+  eletrico_mav_kwh: 151.8540252794172
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.1221226059849285
+    sol: 416
+    data: '2030-11-21'
+    ls: 64.03809642838117
+    bateria_margem: 0.28344843922788665
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.1056342163207598
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.4684502585742556
+    cobertura_tau_10_8: 0.45704374529240266
+    bateria_margem: 4.930276861954258
+- propulsor: XIPS-25
+  n_ativos: 7
+  lancamento_mav: '2030-11-21'
+  dias_na_superficie: 427
+  sois: 417
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.74
+  rhus_so_com_rhu: 44
+  rhus_mav: 24
+  eletrico_mav_w: 14.76734648042752
+  eletrico_mav_kwh: 151.8540252794172
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.025835411768052
+    sol: 416
+    data: '2030-11-21'
+    ls: 64.03809642838117
+    bateria_margem: 0.28344843922788665
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.2324043104703941
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.7743812096298006
+    cobertura_tau_10_8: 0.3285339985315618
+    bateria_margem: 1.989666116887816
+- propulsor: XIPS-25
+  n_ativos: 7
+  lancamento_mav: '2030-11-21'
+  dias_na_superficie: 427
+  sois: 417
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.74
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.041425222740965
+  eletrico_mav_kwh: 92.973833596699
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.2026076892826882
+    sol: 416
+    data: '2030-11-21'
+    ls: 64.03809642838117
+    bateria_margem: 0.33031272877866247
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.709433218715837
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.9483676280301916
+    cobertura_tau_10_8: 0.5459024254319443
+    bateria_margem: 6.083244340982305
+- propulsor: XIPS-25
+  n_ativos: 7
+  lancamento_mav: '2030-11-21'
+  dias_na_superficie: 427
+  sois: 417
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.74
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.041425222740965
+  eletrico_mav_kwh: 92.973833596699
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.1405953292556807
+    sol: 416
+    data: '2030-11-21'
+    ls: 64.03809642838117
+    bateria_margem: 0.33031272877866247
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.4319724482649359
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.9330038892593837
+    cobertura_tau_10_8: 0.3579036418267421
+    bateria_margem: 2.256930472531808
+- propulsor: XIPS-25
+  n_ativos: 8
+  lancamento_mav: '2030-11-14'
+  dias_na_superficie: 420
+  sois: 410
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.74
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.542303760470798
+  eletrico_mav_kwh: 25.703903697253512
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.347675572449432
+    sol: 409
+    data: '2030-11-14'
+    ls: 60.97589668711407
+    bateria_margem: 0.38783150478863404
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 3.7597971968810677
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 2.783228095458548
+    cobertura_tau_10_8: 0.7004802839505155
+    bateria_margem: 8.088937465951451
+- propulsor: XIPS-25
+  n_ativos: 8
+  lancamento_mav: '2030-11-14'
+  dias_na_superficie: 420
+  sois: 410
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.74
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.542303760470798
+  eletrico_mav_kwh: 25.703903697253512
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.3474408417431354
+    sol: 409
+    data: '2030-11-14'
+    ls: 60.97589668711407
+    bateria_margem: 0.38783150478863404
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.7066053535138632
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.1512902741826676
+    cobertura_tau_10_8: 0.398320266210861
+    bateria_margem: 2.624722582390337
+- propulsor: XIPS-25
+  n_ativos: 8
+  lancamento_mav: '2030-11-14'
+  dias_na_superficie: 420
+  sois: 410
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.74
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.3897274378338467
+    sol: 409
+    data: '2030-11-14'
+    ls: 60.97589668711407
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 4.352691477164022
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 3.2544780680987575
+    cobertura_tau_10_8: 0.7877341598251808
+    bateria_margem: 9.221082138195714
+- propulsor: XIPS-25
+  n_ativos: 8
+  lancamento_mav: '2030-11-14'
+  dias_na_superficie: 420
+  sois: 410
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.74
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.4074006306131137
+    sol: 409
+    data: '2030-11-14'
+    ls: 60.97589668711407
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.8316925337648389
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.2507132779646923
+    cobertura_tau_10_8: 0.4167288453827189
+    bateria_margem: 2.792241029966968
+- propulsor: XIPS-25
+  n_ativos: 8
+  lancamento_mav: '2030-11-14'
+  dias_na_superficie: 420
+  sois: 410
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.74
+  rhus_so_com_rhu: 44
+  rhus_mav: 24
+  eletrico_mav_w: 14.76734648042752
+  eletrico_mav_kwh: 149.3049169413934
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.1645194915584707
+    sol: 409
+    data: '2030-11-14'
+    ls: 60.97589668711407
+    bateria_margem: 0.28344843922788665
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.1056342163207598
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.4684502585742556
+    cobertura_tau_10_8: 0.45704374529240266
+    bateria_margem: 4.930276861954258
+- propulsor: XIPS-25
+  n_ativos: 8
+  lancamento_mav: '2030-11-14'
+  dias_na_superficie: 420
+  sois: 410
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.74
+  rhus_so_com_rhu: 44
+  rhus_mav: 24
+  eletrico_mav_w: 14.76734648042752
+  eletrico_mav_kwh: 149.3049169413934
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.0862871487955466
+    sol: 409
+    data: '2030-11-14'
+    ls: 60.97589668711407
+    bateria_margem: 0.28344843922788665
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.2324043104703941
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.7743812096298006
+    cobertura_tau_10_8: 0.3285339985315618
+    bateria_margem: 1.989666116887816
+- propulsor: XIPS-25
+  n_ativos: 8
+  lancamento_mav: '2030-11-14'
+  dias_na_superficie: 420
+  sois: 410
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.74
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.041425222740965
+  eletrico_mav_kwh: 91.41312176174242
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.2466125483339776
+    sol: 409
+    data: '2030-11-14'
+    ls: 60.97589668711407
+    bateria_margem: 0.33031272877866247
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.709433218715837
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.9483676280301916
+    cobertura_tau_10_8: 0.5459024254319443
+    bateria_margem: 6.083244340982305
+- propulsor: XIPS-25
+  n_ativos: 8
+  lancamento_mav: '2030-11-14'
+  dias_na_superficie: 420
+  sois: 410
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.74
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.041425222740965
+  eletrico_mav_kwh: 91.41312176174242
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.2033398004901574
+    sol: 409
+    data: '2030-11-14'
+    ls: 60.97589668711407
+    bateria_margem: 0.33031272877866247
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.4319724482649359
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.9330038892593837
+    cobertura_tau_10_8: 0.3579036418267421
+    bateria_margem: 2.256930472531808
+- propulsor: XIPS-25
+  n_ativos: 9
+  lancamento_mav: '2030-12-31'
+  dias_na_superficie: 467
+  sois: 456
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.74
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.542303760470798
+  eletrico_mav_kwh: 28.587756307189274
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.0759629919213491
+    sol: 455
+    data: '2030-12-31'
+    ls: 81.50945850765157
+    bateria_margem: 0.38783150478863404
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 3.7597971968810677
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 2.783228095458548
+    cobertura_tau_10_8: 0.7004802839505155
+    bateria_margem: 8.088937465951451
+- propulsor: XIPS-25
+  n_ativos: 9
+  lancamento_mav: '2030-12-31'
+  dias_na_superficie: 467
+  sois: 456
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.74
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.542303760470798
+  eletrico_mav_kwh: 28.587756307189274
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 1.9600185760992672
+    sol: 455
+    data: '2030-12-31'
+    ls: 81.50945850765157
+    bateria_margem: 0.38783150478863404
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.7066053535138632
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.1512902741826676
+    cobertura_tau_10_8: 0.398320266210861
+    bateria_margem: 2.624722582390337
+- propulsor: XIPS-25
+  n_ativos: 9
+  lancamento_mav: '2030-12-31'
+  dias_na_superficie: 467
+  sois: 456
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.74
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.1131479067808674
+    sol: 455
+    data: '2030-12-31'
+    ls: 81.50945850765157
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 4.352691477164022
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 3.2544780680987575
+    cobertura_tau_10_8: 0.7877341598251808
+    bateria_margem: 9.221082138195714
+- propulsor: XIPS-25
+  n_ativos: 9
+  lancamento_mav: '2030-12-31'
+  dias_na_superficie: 467
+  sois: 456
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.74
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.013038807752324
+    sol: 455
+    data: '2030-12-31'
+    ls: 81.50945850765157
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.8316925337648389
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.2507132779646923
+    cobertura_tau_10_8: 0.4167288453827189
+    bateria_margem: 2.792241029966968
+- propulsor: XIPS-25
+  n_ativos: 9
+  lancamento_mav: '2030-12-31'
+  dias_na_superficie: 467
+  sois: 456
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.74
+  rhus_so_com_rhu: 44
+  rhus_mav: 24
+  eletrico_mav_w: 14.76734648042752
+  eletrico_mav_kwh: 166.0562003055497
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 0.9140048192772972
+    sol: 455
+    data: '2030-12-31'
+    ls: 81.50945850765157
+    bateria_margem: 0.28344843922788665
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.1056342163207598
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.4684502585742556
+    cobertura_tau_10_8: 0.45704374529240266
+    bateria_margem: 4.930276861954258
+- propulsor: XIPS-25
+  n_ativos: 9
+  lancamento_mav: '2030-12-31'
+  dias_na_superficie: 467
+  sois: 456
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.74
+  rhus_so_com_rhu: 44
+  rhus_mav: 24
+  eletrico_mav_w: 14.76734648042752
+  eletrico_mav_kwh: 166.0562003055497
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 1.729089989490027
+    sol: 455
+    data: '2030-12-31'
+    ls: 81.50945850765157
+    bateria_margem: 0.28344843922788665
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.2324043104703941
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.7743812096298006
+    cobertura_tau_10_8: 0.3285339985315618
+    bateria_margem: 1.989666116887816
+- propulsor: XIPS-25
+  n_ativos: 9
+  lancamento_mav: '2030-12-31'
+  dias_na_superficie: 467
+  sois: 456
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.74
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.041425222740965
+  eletrico_mav_kwh: 101.66922810574279
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 0.9865966840816158
+    sol: 455
+    data: '2030-12-31'
+    ls: 81.50945850765157
+    bateria_margem: 0.33031272877866247
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.709433218715837
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.9483676280301916
+    cobertura_tau_10_8: 0.5459024254319443
+    bateria_margem: 6.083244340982305
+- propulsor: XIPS-25
+  n_ativos: 9
+  lancamento_mav: '2030-12-31'
+  dias_na_superficie: 467
+  sois: 456
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.74
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.041425222740965
+  eletrico_mav_kwh: 101.66922810574279
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 1.8325953357465128
+    sol: 455
+    data: '2030-12-31'
+    ls: 81.50945850765157
+    bateria_margem: 0.33031272877866247
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.4319724482649359
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.9330038892593837
+    cobertura_tau_10_8: 0.3579036418267421
+    bateria_margem: 2.256930472531808
+- propulsor: XIPS-25
+  n_ativos: 10
+  lancamento_mav: '2030-10-30'
+  dias_na_superficie: 405
+  sois: 396
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.74
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.542303760470798
+  eletrico_mav_kwh: 24.82620942466437
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.4446377126137375
+    sol: 395
+    data: '2030-10-30'
+    ls: 54.39148726775507
+    bateria_margem: 0.38783150478863404
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 3.7597971968810677
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 2.783228095458548
+    cobertura_tau_10_8: 0.7004802839505155
+    bateria_margem: 8.088937465951451
+- propulsor: XIPS-25
+  n_ativos: 10
+  lancamento_mav: '2030-10-30'
+  dias_na_superficie: 405
+  sois: 396
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.74
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.542303760470798
+  eletrico_mav_kwh: 24.82620942466437
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.4856946242920483
+    sol: 395
+    data: '2030-10-30'
+    ls: 54.39148726775507
+    bateria_margem: 0.38783150478863404
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.7066053535138632
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.1512902741826676
+    cobertura_tau_10_8: 0.398320266210861
+    bateria_margem: 2.624722582390337
+- propulsor: XIPS-25
+  n_ativos: 10
+  lancamento_mav: '2030-10-30'
+  dias_na_superficie: 405
+  sois: 396
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.74
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.4884263762650947
+    sol: 395
+    data: '2030-10-30'
+    ls: 54.39148726775507
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 4.352691477164022
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 3.2544780680987575
+    cobertura_tau_10_8: 0.7877341598251808
+    bateria_margem: 9.221082138195714
+- propulsor: XIPS-25
+  n_ativos: 10
+  lancamento_mav: '2030-10-30'
+  dias_na_superficie: 405
+  sois: 396
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.74
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.548130832613189
+    sol: 395
+    data: '2030-10-30'
+    ls: 54.39148726775507
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.8316925337648389
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.2507132779646923
+    cobertura_tau_10_8: 0.4167288453827189
+    bateria_margem: 2.792241029966968
+- propulsor: XIPS-25
+  n_ativos: 10
+  lancamento_mav: '2030-10-30'
+  dias_na_superficie: 405
+  sois: 396
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.74
+  rhus_so_com_rhu: 44
+  rhus_mav: 24
+  eletrico_mav_w: 14.76734648042752
+  eletrico_mav_kwh: 144.2067002653458
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.2539170406882638
+    sol: 395
+    data: '2030-10-30'
+    ls: 54.39148726775507
+    bateria_margem: 0.28344843922788665
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.1056342163207598
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.4684502585742556
+    cobertura_tau_10_8: 0.45704374529240266
+    bateria_margem: 4.930276861954258
+- propulsor: XIPS-25
+  n_ativos: 10
+  lancamento_mav: '2030-10-30'
+  dias_na_superficie: 405
+  sois: 396
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.74
+  rhus_so_com_rhu: 44
+  rhus_mav: 24
+  eletrico_mav_w: 14.76734648042752
+  eletrico_mav_kwh: 144.2067002653458
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.213754934643224
+    sol: 395
+    data: '2030-10-30'
+    ls: 54.39148726775507
+    bateria_margem: 0.28344843922788665
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.2324043104703941
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.7743812096298006
+    cobertura_tau_10_8: 0.3285339985315618
+    bateria_margem: 1.989666116887816
+- propulsor: XIPS-25
+  n_ativos: 10
+  lancamento_mav: '2030-10-30'
+  dias_na_superficie: 405
+  sois: 396
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.74
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.041425222740965
+  eletrico_mav_kwh: 88.29169809182926
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.3394006504733071
+    sol: 395
+    data: '2030-10-30'
+    ls: 54.39148726775507
+    bateria_margem: 0.33031272877866247
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.709433218715837
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.9483676280301916
+    cobertura_tau_10_8: 0.5459024254319443
+    bateria_margem: 6.083244340982305
+- propulsor: XIPS-25
+  n_ativos: 10
+  lancamento_mav: '2030-10-30'
+  dias_na_superficie: 405
+  sois: 396
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.74
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.041425222740965
+  eletrico_mav_kwh: 88.29169809182926
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.335642017361188
+    sol: 395
+    data: '2030-10-30'
+    ls: 54.39148726775507
+    bateria_margem: 0.33031272877866247
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.4319724482649359
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.9330038892593837
+    cobertura_tau_10_8: 0.3579036418267421
+    bateria_margem: 2.256930472531808
+- propulsor: XIPS-25
+  n_ativos: 11
+  lancamento_mav: '2030-11-10'
+  dias_na_superficie: 416
+  sois: 406
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.74
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.542303760470798
+  eletrico_mav_kwh: 25.453133905085185
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.3746677469365083
+    sol: 405
+    data: '2030-11-10'
+    ls: 59.22348358037356
+    bateria_margem: 0.38783150478863404
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 3.7597971968810677
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 2.783228095458548
+    cobertura_tau_10_8: 0.7004802839505155
+    bateria_margem: 8.088937465951451
+- propulsor: XIPS-25
+  n_ativos: 11
+  lancamento_mav: '2030-11-10'
+  dias_na_superficie: 416
+  sois: 406
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.74
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.542303760470798
+  eletrico_mav_kwh: 25.453133905085185
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.3859277214235433
+    sol: 405
+    data: '2030-11-10'
+    ls: 59.22348358037356
+    bateria_margem: 0.38783150478863404
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.7066053535138632
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.1512902741826676
+    cobertura_tau_10_8: 0.398320266210861
+    bateria_margem: 2.624722582390337
+- propulsor: XIPS-25
+  n_ativos: 11
+  lancamento_mav: '2030-11-10'
+  dias_na_superficie: 416
+  sois: 406
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.74
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.4172030996056577
+    sol: 405
+    data: '2030-11-10'
+    ls: 59.22348358037356
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 4.352691477164022
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 3.2544780680987575
+    cobertura_tau_10_8: 0.7877341598251808
+    bateria_margem: 9.221082138195714
+- propulsor: XIPS-25
+  n_ativos: 11
+  lancamento_mav: '2030-11-10'
+  dias_na_superficie: 416
+  sois: 406
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.74
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.4465768922091407
+    sol: 405
+    data: '2030-11-10'
+    ls: 59.22348358037356
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.8316925337648389
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.2507132779646923
+    cobertura_tau_10_8: 0.4167288453827189
+    bateria_margem: 2.792241029966968
+- propulsor: XIPS-25
+  n_ativos: 11
+  lancamento_mav: '2030-11-10'
+  dias_na_superficie: 416
+  sois: 406
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.74
+  rhus_so_com_rhu: 44
+  rhus_mav: 24
+  eletrico_mav_w: 14.76734648042752
+  eletrico_mav_kwh: 147.8482836053798
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.189405846590851
+    sol: 405
+    data: '2030-11-10'
+    ls: 59.22348358037356
+    bateria_margem: 0.28344843922788665
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.1056342163207598
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.4684502585742556
+    cobertura_tau_10_8: 0.45704374529240266
+    bateria_margem: 4.930276861954258
+- propulsor: XIPS-25
+  n_ativos: 11
+  lancamento_mav: '2030-11-10'
+  dias_na_superficie: 416
+  sois: 406
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.74
+  rhus_so_com_rhu: 44
+  rhus_mav: 24
+  eletrico_mav_w: 14.76734648042752
+  eletrico_mav_kwh: 147.8482836053798
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.1217714389654154
+    sol: 405
+    data: '2030-11-10'
+    ls: 59.22348358037356
+    bateria_margem: 0.28344843922788665
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.2324043104703941
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.7743812096298006
+    cobertura_tau_10_8: 0.3285339985315618
+    bateria_margem: 1.989666116887816
+- propulsor: XIPS-25
+  n_ativos: 11
+  lancamento_mav: '2030-11-10'
+  dias_na_superficie: 416
+  sois: 406
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.74
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.041425222740965
+  eletrico_mav_kwh: 90.52128642748151
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.2724427604046413
+    sol: 405
+    data: '2030-11-10'
+    ls: 59.22348358037356
+    bateria_margem: 0.33031272877866247
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.709433218715837
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.9483676280301916
+    cobertura_tau_10_8: 0.5459024254319443
+    bateria_margem: 6.083244340982305
+- propulsor: XIPS-25
+  n_ativos: 11
+  lancamento_mav: '2030-11-10'
+  dias_na_superficie: 416
+  sois: 406
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.74
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.041425222740965
+  eletrico_mav_kwh: 90.52128642748151
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.2401698922843196
+    sol: 405
+    data: '2030-11-10'
+    ls: 59.22348358037356
+    bateria_margem: 0.33031272877866247
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.4319724482649359
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.9330038892593837
+    cobertura_tau_10_8: 0.3579036418267421
+    bateria_margem: 2.256930472531808
+- propulsor: XIPS-25
+  n_ativos: 12
+  lancamento_mav: '2030-11-16'
+  dias_na_superficie: 422
+  sois: 412
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.74
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.542303760470798
+  eletrico_mav_kwh: 25.829288593337676
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.3343735894422148
+    sol: 411
+    data: '2030-11-16'
+    ls: 61.851346004710656
+    bateria_margem: 0.38783150478863404
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 3.7597971968810677
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 2.783228095458548
+    cobertura_tau_10_8: 0.7004802839505155
+    bateria_margem: 8.088937465951451
+- propulsor: XIPS-25
+  n_ativos: 12
+  lancamento_mav: '2030-11-16'
+  dias_na_superficie: 422
+  sois: 412
+  mav: Sólido, lei A da P-113, com a margem da P-014
+  tipo: sólido
+  calor_mav_w: 20.302303760470796
+  rhu_w: 0.74
+  rhus_so_com_rhu: 28
+  rhus_mav: 24
+  eletrico_mav_w: 2.542303760470798
+  eletrico_mav_kwh: 25.829288593337676
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.328474166058865
+    sol: 411
+    data: '2030-11-16'
+    ls: 61.851346004710656
+    bateria_margem: 0.38783150478863404
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.7066053535138632
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.1512902741826676
+    cobertura_tau_10_8: 0.398320266210861
+    bateria_margem: 2.624722582390337
+- propulsor: XIPS-25
+  n_ativos: 12
+  lancamento_mav: '2030-11-16'
+  dias_na_superficie: 422
+  sois: 412
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.74
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.3761871880041903
+    sol: 411
+    data: '2030-11-16'
+    ls: 61.851346004710656
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 4.352691477164022
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 3.2544780680987575
+    cobertura_tau_10_8: 0.7877341598251808
+    bateria_margem: 9.221082138195714
+- propulsor: XIPS-25
+  n_ativos: 12
+  lancamento_mav: '2030-11-16'
+  dias_na_superficie: 422
+  sois: 412
+  mav: Sólido, lei A da P-113, sem margem
+  tipo: sólido
+  calor_mav_w: 17.517124753193666
+  rhu_w: 0.74
+  rhus_so_com_rhu: 24
+  rhus_mav: 24
+  eletrico_mav_w: 0.0
+  eletrico_mav_kwh: 0.0
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.388094221406024
+    sol: 411
+    data: '2030-11-16'
+    ls: 61.851346004710656
+    bateria_margem: 0.41170816628839413
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.8316925337648389
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.2507132779646923
+    cobertura_tau_10_8: 0.4167288453827189
+    bateria_margem: 2.792241029966968
+- propulsor: XIPS-25
+  n_ativos: 12
+  lancamento_mav: '2030-11-16'
+  dias_na_superficie: 422
+  sois: 412
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.74
+  rhus_so_com_rhu: 44
+  rhus_mav: 24
+  eletrico_mav_w: 14.76734648042752
+  eletrico_mav_kwh: 150.03323360940018
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.1522552750570991
+    sol: 411
+    data: '2030-11-16'
+    ls: 61.851346004710656
+    bateria_margem: 0.28344843922788665
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.1056342163207598
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.4684502585742556
+    cobertura_tau_10_8: 0.45704374529240266
+    bateria_margem: 4.930276861954258
+- propulsor: XIPS-25
+  n_ativos: 12
+  lancamento_mav: '2030-11-16'
+  dias_na_superficie: 422
+  sois: 412
+  mav: Hipergólico 4 × 164:1, 380 km, com a margem da P-014
+  tipo: hipergólico
+  calor_mav_w: 32.52734648042752
+  rhu_w: 0.74
+  rhus_so_com_rhu: 44
+  rhus_mav: 24
+  eletrico_mav_w: 14.76734648042752
+  eletrico_mav_kwh: 150.03323360940018
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.068800175854972
+    sol: 411
+    data: '2030-11-16'
+    ls: 61.851346004710656
+    bateria_margem: 0.28344843922788665
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.2324043104703941
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.7743812096298006
+    cobertura_tau_10_8: 0.3285339985315618
+    bateria_margem: 1.989666116887816
+- propulsor: XIPS-25
+  n_ativos: 12
+  lancamento_mav: '2030-11-16'
+  dias_na_superficie: 422
+  sois: 412
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.74
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.041425222740965
+  eletrico_mav_kwh: 91.85903942887288
+  lander: C + RHU (linha de base, ADR 0015)
+  rhus_missao: 59
+  dentro_do_teto_missao: false
+  normal:
+    margem_min: 1.2338831907121492
+    sol: 411
+    data: '2030-11-16'
+    ls: 61.851346004710656
+    bateria_margem: 0.33031272877866247
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 2.709433218715837
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 1.9483676280301916
+    cobertura_tau_10_8: 0.5459024254319443
+    bateria_margem: 6.083244340982305
+- propulsor: XIPS-25
+  n_ativos: 12
+  lancamento_mav: '2030-11-16'
+  dias_na_superficie: 422
+  sois: 412
+  mav: Hipergólico 4 × 164:1, 380 km, sem margem
+  tipo: hipergólico
+  calor_mav_w: 26.801425222740964
+  rhu_w: 0.74
+  rhus_so_com_rhu: 37
+  rhus_mav: 24
+  eletrico_mav_w: 9.041425222740965
+  eletrico_mav_kwh: 91.85903942887288
+  lander: C sem RHU (alternativa, ADR 0015)
+  rhus_missao: 24
+  dentro_do_teto_missao: true
+  normal:
+    margem_min: 2.185189604571901
+    sol: 411
+    data: '2030-11-16'
+    ls: 61.851346004710656
+    bateria_margem: 0.33031272877866247
+  sois_na_estacao: 244
+  tempestade:
+    margem_min: 1.4319724482649359
+    sol: 173
+    data: '2030-03-16'
+    ls: 299.16335162906955
+    margem_min_p059: 0.9330038892593837
+    cobertura_tau_10_8: 0.3579036418267421
+    bateria_margem: 2.256930472531808
