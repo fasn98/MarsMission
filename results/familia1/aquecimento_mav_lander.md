@@ -9,7 +9,7 @@ O lander fornece a energia que falta para manter o MAV aquecido, inclusive duran
 ## Entradas
 
 - **Espera:** do pouso (2029-09-20, results/etapa7.2/rotas_mav.yaml) ao lançamento do MAV de cada configuração do orbitador só elétrico que fecha a 380 km (as soluções gravadas verificadas de tools/orbitador_so_eletrico.py); 503 sóis simulados, até 2031-02-18.
-- **RHUs do MAV:** até o teto da P-126 (24, NÃO VALIDADA), com a potência do ano do lançamento do MAV ([F155] p. 1); o resto do calor (modelo da P-027) é elétrico, pelo lander, sem perda (P-130, proposta).
+- **RHUs do MAV:** até o teto da P-126 (24, NÃO VALIDADA), com a potência do ano do lançamento do MAV ([F155] p. 1); o resto do calor (modelo da P-027) é elétrico, pelo lander (P-130, NÃO VALIDADA, aprovada pelo Fabio em 2026-12-01: toda a energia entregue ao MAV vira calor nele; as perdas de distribuição ficam do lado do lander e não entram na conta, pendência registrada na P-130).
 - **Fonte de energia do lander, como está no estudo:** solar com sobrevivência, opção C + RHU, a linha de base do ADR 0015 (nota do 2º portão da Etapa 4.1, 2026-10-31; números vigentes desde a nota da Etapa 4.2); a opção C sem RHU (alternativa do mesmo ADR) ao lado. Área do painel e bateria de results/etapa4.1/energia.yaml; a demanda troca o aquecimento do MAV antigo da Etapa 4.1 pelo elétrico de cada caso.
 - **Céu:** operação normal com τ = 0,4 em todos os sóis; sobrevivência (P-056) com τ = 8,5 (usado até 6, o limite do modelo) nos sóis com Ls de 180° a 340° (P-124): a tempestade pode começar em qualquer um deles. Poeira acumulada sol a sol desde o pouso.
 - **Margem:** produção / (demanda × 1,125) − 1 no pior sol (P-029, como na Etapa 4.1).
@@ -34,7 +34,9 @@ Todas as configurações que fecham a 380 km; o pior caso de cada MAV e lander (
 | Hipergólico 4 × 164:1, 380 km, sem margem | C + RHU (linha de base, ADR 0015) | 37 | 24 | 9,0–9,3 | 59 | 78 % | 268 % | 192 % | 54 % | sim |
 | Hipergólico 4 × 164:1, 380 km, sem margem | C sem RHU (alternativa, ADR 0015) | 37 | 24 | 9,0–9,3 | 24 | 155 % | 142 % | 93 % | 36 % | sim |
 
-**Conflito com a P-126 a decidir:** a linha de base C + RHU já tem 35 RHUs no próprio lander, acima do teto de 24. Com os RHUs do MAV, a missão chega a 59 RHUs. Só com o lander C sem RHU a missão fica dentro do teto. Se o teto vale para a missão inteira, a fonte do lander deixa de ser a C + RHU (decisão do Fabio).
+**Conflito com a P-126:** a linha de base C + RHU já tem 35 RHUs no próprio lander, acima do teto de 24. Com os RHUs do MAV, a missão chega a 59 RHUs. Só com o lander C sem RHU a missão fica dentro do teto. Se o teto vale para a missão inteira, a fonte do lander deixa de ser a C + RHU (decisão do Fabio).
+
+**Decisão do Fabio (2026-12-01):** o teto da P-126 vale para a missão inteira. As linhas com o lander C + RHU ficam acima do teto; dentro dele ficam as do lander C sem RHU, cuja sobrevivência já inclui os aquecedores elétricos do próprio lander. O ADR 0015 não mudou; o que mudaria no lander está na issue #86.
 
 ## Por configuração
 
@@ -157,6 +159,7 @@ Todas as configurações que fecham a 380 km; o pior caso de cada MAV e lander (
 
 - Acima de τ = 6, a cobertura usa a razão medida pelo Opportunity em τ = 10,8 (P-057), que ficou em silêncio depois (ADR 0015, Consequências): a tempestade acima de τ = 6 continua sendo RISCO, não coberta pelo painel.
 - O calor do MAV é o do modelo da P-027 (independente do tempo e de τ); a temperatura do ar na tempestade não entra.
+- **Perdas de distribuição:** cabos e conversão entre a bateria e as cargas não entram, nem no MAV nem no lander (P-130: ficam do lado do lander; pendência registrada na premissa e na issue #86).
 - A poeira depositada no painel durante e depois da tempestade, além da perda constante por sol, não entra.
 - **Potência por RHU:** os do MAV têm a potência do inventário no ano do lançamento (0,73–0,74 W, [F155] p. 1); os 35 do lander C + RHU são de 1,0 W (Etapa 4.1). A coluna "RHUs da missão" soma unidades de potências diferentes. Com RHUs novos de ~1 W ([F153] p. 9), o MAV precisaria de menos unidades (a conta não está nesta ferramenta).
 - **Sólido sem margem, no limite:** o calor cabe nos 24 RHUs por uma folga de 0,0029–0,2429 W; o elétrico aparece como 0,0 W.

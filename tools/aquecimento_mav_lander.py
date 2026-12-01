@@ -8,7 +8,7 @@ elétrico que fecha a 380 km (tools/orbitador_so_eletrico.familia, as soluções
   - calor do MAV (modelo da P-027): sólido da P-113, lei nominal, com e sem a margem da P-014 (results/familia1/
     inerte_solido.yaml), e hipergólico como comparação (results/familia1/mavs.yaml);
   - RHUs até o teto da P-126, com a potência do ano do lançamento do MAV ([F155] p. 1); o resto do calor é elétrico, pelo
-    lander (aquecedor resistivo: toda a potência elétrica vira calor; sem perda no cabo, P-130, proposta);
+    lander (aquecedor resistivo: toda a potência elétrica vira calor; sem perda no cabo, P-130, aprovada em 2026-12-01);
   - fonte de energia do lander como está no estudo: solar com sobrevivência, C + RHU (linha de base, ADR 0015, nota do 2º
     portão da Etapa 4.1), e a opção C sem RHU (alternativa do mesmo ADR), com a área do painel e a bateria de
     results/etapa4.1/energia.yaml; o MAV antigo (aquecimento da Etapa 4.1) sai da demanda e entra o elétrico de cada caso;
@@ -202,7 +202,9 @@ def relatorio(o):
           f"orbitador só elétrico que fecha a 380 km (as soluções gravadas verificadas de tools/orbitador_so_eletrico.py); "
           f"{o['sois_simulados']} sóis simulados, até {o['ultimo_lancamento_mav']}.",
           f"- **RHUs do MAV:** até o teto da P-126 ({br(o['rhu_teto'])}, NÃO VALIDADA), com a potência do ano do lançamento do MAV "
-          "([F155] p. 1); o resto do calor (modelo da P-027) é elétrico, pelo lander, sem perda (P-130, proposta).",
+          "([F155] p. 1); o resto do calor (modelo da P-027) é elétrico, pelo lander (P-130, NÃO VALIDADA, aprovada pelo Fabio em "
+          "2026-12-01: toda a energia entregue ao MAV vira calor nele; as perdas de distribuição ficam do lado do lander e não "
+          "entram na conta, pendência registrada na P-130).",
           "- **Fonte de energia do lander, como está no estudo:** solar com sobrevivência, opção C + RHU, a linha de base do ADR 0015 "
           "(nota do 2º portão da Etapa 4.1, 2026-10-31; números vigentes desde a nota da Etapa 4.2); a opção C sem RHU (alternativa "
           "do mesmo ADR) ao lado. Área do painel e bateria de results/etapa4.1/energia.yaml; a demanda troca o aquecimento do MAV "
@@ -232,10 +234,13 @@ def relatorio(o):
                          if tn else "— | — | — | ")
                       + f"{'sim' if mn >= 0 and (mt is None or mt >= 0) else 'não'} |")
     tot = sorted({c["rhus_missao"] for c in base})
-    md += ["", f"**Conflito com a P-126 a decidir:** a linha de base C + RHU já tem {o['landers'][0]['rhus_proprios']} RHUs no próprio "
+    md += ["", f"**Conflito com a P-126:** a linha de base C + RHU já tem {o['landers'][0]['rhus_proprios']} RHUs no próprio "
            f"lander, acima do teto de {br(o['rhu_teto'])}. Com os RHUs do MAV, a missão chega a {_faixa(tot)} RHUs. Só com o lander C "
            "sem RHU a missão fica dentro do teto. Se o teto vale para a missão inteira, a fonte do lander deixa de ser a C + RHU "
            "(decisão do Fabio).", "",
+           "**Decisão do Fabio (2026-12-01):** o teto da P-126 vale para a missão inteira. As linhas com o lander C + RHU ficam "
+           "acima do teto; dentro dele ficam as do lander C sem RHU, cuja sobrevivência já inclui os aquecedores elétricos do "
+           "próprio lander. O ADR 0015 não mudou; o que mudaria no lander está na issue #86.", "",
            "## Por configuração", "",
            "| Propulsor | Ativos | Lançamento do MAV | Dias | MAV | Calor (W) | RHUs só com RHU | RHUs do MAV | Elétrico (W) | Lander | RHUs da missão | Margem normal (pior sol, Ls) | Margem na tempestade, τ ≤ 6 (pior sol, Ls) | Com a P-059 | Cobertura com τ = 10,8 (P-057) | Bateria: normal / tempestade |",
            "| :- | -: | :- | -: | :- | -: | -: | -: | -: | :- | -: | :- | :- | -: | -: | :- |"]
@@ -251,6 +256,8 @@ def relatorio(o):
            "- Acima de τ = 6, a cobertura usa a razão medida pelo Opportunity em τ = 10,8 (P-057), que ficou em silêncio depois "
            "(ADR 0015, Consequências): a tempestade acima de τ = 6 continua sendo RISCO, não coberta pelo painel.",
            "- O calor do MAV é o do modelo da P-027 (independente do tempo e de τ); a temperatura do ar na tempestade não entra.",
+           "- **Perdas de distribuição:** cabos e conversão entre a bateria e as cargas não entram, nem no MAV nem no lander "
+           "(P-130: ficam do lado do lander; pendência registrada na premissa e na issue #86).",
            "- A poeira depositada no painel durante e depois da tempestade, além da perda constante por sol, não entra.",
            f"- **Potência por RHU:** os do MAV têm a potência do inventário no ano do lançamento ({_faixa([c['rhu_w'] for c in cs], lambda x: br(x, 2))} W, [F155] p. 1); "
            f"os {o['landers'][0]['rhus_proprios']} do lander C + RHU são de {br(o['landers'][0]['rhu_proprio_w'], 1)} W (Etapa 4.1). A coluna \"RHUs da missão\" "
