@@ -5,8 +5,8 @@
     com o crédito do v∞ do lançador (a margem no Falcon Heavy entra no objetivo, pelo C3 e pela declinação).
 (b) Comparação com o caso publicado: os dois exemplos de ida do ERO em Joffre et al. 2018 [F121], Fig. 4, com a massa e
     o empuxo de Yau 2021 [F22] (outra versão do projeto). A captura do ERO é química e não é comparável.
-(c) Vida dos propulsores: XIPS-25 (catálogo) e NEXT-C (em paralelo, fora do catálogo), com rodízio para que o xenônio
-    por propulsor fique abaixo da vida demonstrada.
+(c) Vida dos propulsores: NEXT-C (referência desde 2026-11-30, no catálogo com ressalva; adendo ao ADR 0013) e XIPS-25
+    (alternativa), com rodízio para que o xenônio por propulsor fique abaixo da vida demonstrada.
 
 Fecho de massa como o da rota B (tools/rotas_mav.py, "só elétrico"), com os trechos heliocêntricos otimizados no lugar
 do Δv quase circular: a margem de Δv (P-014) multiplica o logaritmo da razão de massas de cada trecho.
@@ -297,7 +297,7 @@ def _entradas():
 
 
 def _sistema(nome, n, e):
-    """SistemaEletrico do catálogo (XIPS-25) ou da avaliação em paralelo (NEXT-C), sem mudar o catálogo."""
+    """SistemaEletrico do XIPS-25 (config/eletrica.yaml) ou do NEXT-C (config/orbitador_so_eletrico.yaml), sem mudar config/eletrica.yaml."""
     ecfg = dict(e["ecfg"])
     base = e["se"]["propulsores"][nome].get("base", nome)   # variante de vida de um propulsor do catálogo
     if base not in ecfg["propulsores"]:
@@ -723,7 +723,7 @@ def escreve(casos, fam):
           "| Propulsor | No catálogo (ADR 0013) | Vida usada (kg de Xe por propulsor) | Fonte da vida | Voo |", "| :- | :- | -: | :- | :- |",
           f"| XIPS-25 | sim | {br(v(pr['XIPS-25']['vida_kg']))} | {pr['XIPS-25']['vida_kg']['fonte']} | [F119] p. 1 |",
           f"| XIPS-25 (87 kg) | sim (o mesmo propulsor) | {br(v(pr['XIPS-25 (87 kg)']['vida_kg']))} | {pr['XIPS-25 (87 kg)']['vida_kg']['fonte']} | [F119] p. 1 |",
-          f"| NEXT-C | não (avaliação em paralelo, decisão do Fabio em 2026-11-20) | {br(v(pr['NEXT-C']['vida_kg']))} | {pr['NEXT-C']['vida_kg']['fonte']} | {pr['NEXT-C']['voo']} |", "",
+          f"| NEXT-C | sim, com a ressalva da herança de voo limitada (decisão do Fabio em 2026-11-30, adendo ao ADR 0013; antes, avaliação em paralelo, decisão de 2026-11-20) | {br(v(pr['NEXT-C']['vida_kg']))} | {pr['NEXT-C']['vida_kg']['fonte']} | {pr['NEXT-C']['voo']} |", "",
           "- **XIPS-25, vida a ~4,5 kW:** o teste de vida [F274] processou 4 + 40 kg em alta potência e 114 kg a 2 kW (Tab. 3, "
           "p. 4). A plena potência, [F275] p. 10 avalia por modelo (não por teste) o limite em 134 kg e recomenda 87 kg com a "
           "margem de 50 %; e diz (p. 1) que vazões maiores são possíveis em trajetórias com muito tempo em baixa potência. Por "
@@ -741,6 +741,8 @@ def escreve(casos, fam):
           "\"sem convergência do otimizador\", P-118) estão no diagnóstico.", ""]
     principal = float(min(ms["altitudes_km"]["valor"]))
     md += [f"### Conclusão principal: o orbitador só elétrico fecha a {br(principal)} km?", "",
+           "**Decisão do Fabio no portão da Etapa 2 (2026-11-30, adendo ao ADR 0013):** NEXT-C como propulsor de referência; "
+           "XIPS-25 (vida de 158 kg) como alternativa registrada.", "",
            f"Na família 1, o MAV sólido só fecha com encontro a {br(principal)} km (decisão do Fabio, 2026-11-22). Existe "
            "trajetória verificada que fecha: \"sim\" se alguma solução verificada dá \"sim\" nas quatro conclusões; senão, "
            "\"indeterminado\" se alguma fica na banda sem nenhum \"não\"; senão, \"não demonstrado\". Ativos: os das "
@@ -795,15 +797,15 @@ def escreve(casos, fam):
                      f"{br(x['continuo_erro_km'])}; {_sci(x['continuo_erro_km_s'])} |")
         d.append("")
     d += ["## (a) e (c) Família 1: a melhor solução verificada de cada configuração", "",
-          "| Propulsor | Ativos | Encontro (km) | Instalados | Potência (kW) | Xe (kg) | Xe por propulsor (kg) | Vida (kg) | Propulsores + PPU (kg) | Orbitador (kg) | Margem no Falcon Heavy | C3 (km²/s²) | DLA (°) | Partida da Terra | Ida (d) | Chegada a Marte | Descida (d) | Pronto no encontro | Último lançamento do MAV | Lançamento do MAV | Subida (d) | Partida de Marte | Volta (d) | Chegada à Terra | Descida cruza conjunção | Encontro e subida cruzam conjunção | Fecha? |",
-          "| :- | -: | -: | -: | -: | -: | -: | -: | -: | -: | -: | -: | -: | :- | -: | :- | -: | :- | :- | :- | -: | :- | -: | :- | :- | :- | :- |"]
+          "| Propulsor | Ativos | Encontro (km) | Instalados | Potência (kW) | Xe (kg) | Xe por propulsor (kg) | Vida (kg) | Xe por propulsor / vida | Propulsores + PPU (kg) | Orbitador (kg) | Margem no Falcon Heavy | C3 (km²/s²) | DLA (°) | Partida da Terra | Ida (d) | Chegada a Marte | Descida (d) | Pronto no encontro | Último lançamento do MAV | Lançamento do MAV | Subida (d) | Partida de Marte | Volta (d) | Chegada à Terra | Descida cruza conjunção | Encontro e subida cruzam conjunção | Fecha? |",
+          "| :- | -: | -: | -: | -: | -: | -: | -: | -: | -: | -: | -: | -: | -: | :- | -: | :- | -: | :- | :- | :- | -: | :- | -: | :- | :- | :- | :- |"]
     for r in fam:
         if "falha" in r:
-            d.append(f"| {r['propulsor']} | {r['n_ativos']} | {br(r['altitude_km'])} | " + " | ".join(["—"] * 23)
+            d.append(f"| {r['propulsor']} | {r['n_ativos']} | {br(r['altitude_km'])} | " + " | ".join(["—"] * 24)
                      + f" | **{r['situacao']}** |")
             continue
         d.append(f"| {r['propulsor']} | {r['n_ativos']} | {br(r['altitude_km'])} | {r['n_instalados']} | {br(r['potencia_kw'], 1)} | {br(r['xenonio_kg'])} | "
-                 f"{br(r['xenonio_por_propulsor_kg'])} | {br(r['vida_kg'])} | {br(r['massa_propulsores_e_ppu_kg'])} | {br(r['orbitador_kg'])} | "
+                 f"{br(r['xenonio_por_propulsor_kg'])} | {br(r['vida_kg'])} | {br(r['xenonio_por_propulsor_kg'] / r['vida_kg'] * 100, 1)} % | {br(r['massa_propulsores_e_ppu_kg'])} | {br(r['orbitador_kg'])} | "
                  f"{br(r['margem_falcon_heavy'] * 100, 1)} % | {br(r['c3_km2_s2'], 2)} | {br(r['dla_graus'], 1)} | {r['partida_terra']} | {br(r['ida_dias'])} | "
                  f"{r['chegada_marte']} | {br(r['descida_dias'])} | {r['pronto_no_encontro']} | {r['ultimo_lancamento_mav']} | {r['lancamento_mav']} | "
                  f"{br(r['subida_dias'])} | {r['partida_marte']} | {br(r['volta_dias'])} | {r['chegada_terra']} | {'sim' if r['descida_cruza_conjuncao'] else 'não'} | "

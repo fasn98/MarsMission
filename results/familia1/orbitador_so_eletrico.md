@@ -22,7 +22,7 @@ Etapa 2 do plano (issue #68). Plano aprovado pelo Fabio em 2026-11-20. **Calcula
 | :- | :- | -: | :- | :- |
 | XIPS-25 | sim | 158 | [F274] p. 4, Tab. 3: "Xe throughput (kG) 4 40 114 158" (teste de vida de 16 250 h, perfil de GEO); [F275] p. 1 dá "about 170 kg" para o mesmo teste | [F119] p. 1 |
 | XIPS-25 (87 kg) | sim (o mesmo propulsor) | 87 | [F275] p. 10: "the thruster should be rated at full power for about 87 kg" (modelo CEX-2D a 4,3 kW: "operate for 7270 hours and process 134 kg of xenon", com 50 % de margem) | [F119] p. 1 |
-| NEXT-C | não (avaliação em paralelo, decisão do Fabio em 2026-11-20) | 918 | [F277] p. 2: "processed 918 kg of xenon propellant" (NEXT, teste de longa duração, propulsor de engenharia; a análise do NEXT-C em [F276] p. 7 dá "a conservative minimum" de 700 kg) | [F278] p. 2: "On December 18, 2021, the NEXT-C system underwent its first activation in flight" (DART; cerca de 2 h de operação) |
+| NEXT-C | sim, com a ressalva da herança de voo limitada (decisão do Fabio em 2026-11-30, adendo ao ADR 0013; antes, avaliação em paralelo, decisão de 2026-11-20) | 918 | [F277] p. 2: "processed 918 kg of xenon propellant" (NEXT, teste de longa duração, propulsor de engenharia; a análise do NEXT-C em [F276] p. 7 dá "a conservative minimum" de 700 kg) | [F278] p. 2: "On December 18, 2021, the NEXT-C system underwent its first activation in flight" (DART; cerca de 2 h de operação) |
 
 - **XIPS-25, vida a ~4,5 kW:** o teste de vida [F274] processou 4 + 40 kg em alta potência e 114 kg a 2 kW (Tab. 3, p. 4). A plena potência, [F275] p. 10 avalia por modelo (não por teste) o limite em 134 kg e recomenda 87 kg com a margem de 50 %; e diz (p. 1) que vazões maiores são possíveis em trajetórias com muito tempo em baixa potência. Por isso a base de 158 kg (P-121) é carregada ao lado da variante de 87 kg; a aplicação de cada uma a 4,5 kW é premissa NÃO VALIDADA (P-121).
 - **NEXT-C, herança de voo limitada:** no DART, o sistema foi ativado em 18/12/2021 e operou cerca de 2 h, com 21 reciclagens; um aumento de corrente na eletrônica de potência da nave, atribuído à interferência de um arco, mostrou teste elétrico insuficiente entre propulsor e nave antes do lançamento e levou à suspensão das operações do NEXT-C ([F278] p. 2). A vida usada é a do NEXT de engenharia em solo ([F277] p. 2).
@@ -32,6 +32,8 @@ Etapa 2 do plano (issue #68). Plano aprovado pelo Fabio em 2026-11-20. **Calcula
 Três estados (P-123): "sim" e "não" só fora da banda; dentro dela, "indeterminado". Xe por propulsor ≤ vida: por construção do rodízio (P-121). **O otimizador é local:** as margens são limites inferiores (a melhor solução verificada achada), e uma configuração sem solução verificada ("nenhuma solução verificada") não demonstra inviabilidade; as situações do otimizador em cada origem ("nenhuma solução viável encontrada", "sem convergência do otimizador", P-118) estão no diagnóstico.
 
 ### Conclusão principal: o orbitador só elétrico fecha a 380 km?
+
+**Decisão do Fabio no portão da Etapa 2 (2026-11-30, adendo ao ADR 0013):** NEXT-C como propulsor de referência; XIPS-25 (vida de 158 kg) como alternativa registrada.
 
 Na família 1, o MAV sólido só fecha com encontro a 380 km (decisão do Fabio, 2026-11-22). Existe trajetória verificada que fecha: "sim" se alguma solução verificada dá "sim" nas quatro conclusões; senão, "indeterminado" se alguma fica na banda sem nenhum "não"; senão, "não demonstrado". Ativos: os das soluções nesse estado.
 

@@ -2,6 +2,9 @@
 # orbital.sims_flanagan). Plano aprovado pelo Fabio em 2026-11-20 (método próprio com scipy, estilo Sims–Flanagan).
 # O NEXT-C é avaliado EM PARALELO ao XIPS-25 (decisão do Fabio, 2026-11-20) e fica fora do catálogo de config/eletrica.yaml
 # (ADR 0013, item 4) até a decisão dele no ponto de parada.
+# Decisão do Fabio no portão da Etapa 2 (2026-11-30, adendo ao ADR 0013): o NEXT-C é o propulsor de referência e entra no
+# catálogo com a ressalva da herança de voo limitada ([F278] p. 2); o XIPS-25 (vida de 158 kg) fica como alternativa. Os dados
+# do NEXT-C ficam aqui: config/eletrica.yaml segue com o catálogo da Etapa 3.3, para não mudar os resultados daquela etapa.
 
 otimizador:
   # Transcrição e otimizador (orbital.sims_flanagan): escolhas numéricas, sem fonte. P-118.
@@ -87,7 +90,8 @@ propulsores:
       valor: 87
       fonte: "[F275] p. 10: \"the thruster should be rated at full power for about 87 kg\" (modelo CEX-2D a 4,3 kW: \"operate for 7270 hours and process 134 kg of xenon\", com 50 % de margem)"
   NEXT-C:
-    # Fora do catálogo: avaliação em paralelo (decisão do Fabio, 2026-11-20). Ponto de potência máxima de [F276].
+    # Até 2026-11-30, fora do catálogo: avaliação em paralelo (decisão do Fabio, 2026-11-20). Ponto de potência máxima de [F276].
+    # Desde 2026-11-30: referência, no catálogo com a ressalva da herança de voo (adendo ao ADR 0013).
     voo: "[F278] p. 2: \"On December 18, 2021, the NEXT-C system underwent its first activation in flight\" (DART; cerca de 2 h de operação)"
     empuxo_n: {valor: 0.235, fonte: "[F276] p. 4, Tab. 1: \"1800 3.52 7.33 0.70 235 4155\" (V, A, kW de entrada da PPU, eficiência, mN, s)"}
     isp_s: {valor: 4155, fonte: "[F276] p. 4, Tab. 1 (mesma linha)"}
