@@ -67,7 +67,7 @@ de um otimizador local, e a vida dos propulsores é a dos testes em solo citados
    - existe trajetória verificada que fecha com **3 a 7 propulsores ativos** (4 a 8 instalados, com o rodízio da P-121);
    - **margem no Falcon Heavy (descartável) de pelo menos 85 %** (7 ativos) a 216 % (3 ativos);
    - **xenônio por propulsor de 345 a 473 kg, ou 37,6 a 51,6 % da vida demonstrada de 918 kg** ([F277] p. 2, teste de
-     longa duração do NEXT, propulsor de engenharia; [F276] p. 7 dá "a conservative minimum" de 700 kg para o NEXT-C).
+     longa duração do NEXT, propulsor de engenharia; a análise do NEXT-C em [F276] p. 7 dá um mínimo de 700 kg).
 2. **Alternativa registrada: XIPS-25, com a vida de 158 kg.** Fecha a 380 km com 4 a 12 ativos (margem de pelo menos
    45 % a 173 %), mas cada propulsor trabalha a **94,8 a 99,6 % da vida de 158 kg** (150 a 157 kg de xenônio por
    propulsor). Essa vida vem de um teste com perfil de GEO, só 44 kg dele em alta potência ([F274] p. 4, Tab. 3). Com a

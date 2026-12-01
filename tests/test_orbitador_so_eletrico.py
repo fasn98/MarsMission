@@ -155,7 +155,7 @@ def test_viabilizar_acha_ponto_continuo():
     assert np.all(np.linalg.norm(ch["u"], axis=1) <= 1.0 + 1e-12)
 
 
-def test_config_fora_do_catalogo():
+def test_config_next_c_fora_de_eletrica_yaml():
     """O NEXT-C entrou no catálogo com ressalva no portão de 2026-11-30 (adendo ao ADR 0013), mas os dados dele ficam em
     config/orbitador_so_eletrico.yaml: config/eletrica.yaml segue com o catálogo da Etapa 3.3, para não mudar aquela etapa.
     A vida de cada propulsor tem fonte."""

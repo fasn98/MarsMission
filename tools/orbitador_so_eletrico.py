@@ -297,7 +297,7 @@ def _entradas():
 
 
 def _sistema(nome, n, e):
-    """SistemaEletrico do catálogo (XIPS-25) ou da avaliação em paralelo (NEXT-C), sem mudar o catálogo."""
+    """SistemaEletrico do XIPS-25 (config/eletrica.yaml) ou do NEXT-C (config/orbitador_so_eletrico.yaml), sem mudar config/eletrica.yaml."""
     ecfg = dict(e["ecfg"])
     base = e["se"]["propulsores"][nome].get("base", nome)   # variante de vida de um propulsor do catálogo
     if base not in ecfg["propulsores"]:

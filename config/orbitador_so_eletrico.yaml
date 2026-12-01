@@ -90,7 +90,7 @@ propulsores:
       valor: 87
       fonte: "[F275] p. 10: \"the thruster should be rated at full power for about 87 kg\" (modelo CEX-2D a 4,3 kW: \"operate for 7270 hours and process 134 kg of xenon\", com 50 % de margem)"
   NEXT-C:
-    # Fora do catálogo: avaliação em paralelo (decisão do Fabio, 2026-11-20). Ponto de potência máxima de [F276].
+    # Até 2026-11-30, fora do catálogo: avaliação em paralelo (decisão do Fabio, 2026-11-20). Ponto de potência máxima de [F276].
     # Desde 2026-11-30: referência, no catálogo com a ressalva da herança de voo (adendo ao ADR 0013).
     voo: "[F278] p. 2: \"On December 18, 2021, the NEXT-C system underwent its first activation in flight\" (DART; cerca de 2 h de operação)"
     empuxo_n: {valor: 0.235, fonte: "[F276] p. 4, Tab. 1: \"1800 3.52 7.33 0.70 235 4155\" (V, A, kW de entrada da PPU, eficiência, mN, s)"}
