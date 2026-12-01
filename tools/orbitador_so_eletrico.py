@@ -359,7 +359,10 @@ def fecho(nome, n, h, e=None, chutes=None, com_prazo=True, verificar=False, fato
     fecho de massa dentro da P-125) vai em "verificacao".
 
     `fator_dv_ida` multiplica o Δv do trecho heliocêntrico da ida no fecho de massa (no expoente da razão de massas, como a
-    margem da P-014), sem mudar a trajetória: é a sensibilidade da P-131 (diagnóstico); 1 no estudo."""
+    margem da P-014), sem mudar a trajetória: é a sensibilidade da P-131 (diagnóstico); 1 no estudo. Só com `verificar`
+    (otimizar com ele mudaria o fecho, mas não o objetivo da ida)."""
+    if fator_dv_ida != 1.0 and not verificar:
+        raise ValueError("fator_dv_ida só na verificação de uma solução gravada (P-131)")
     e = e or _entradas()
     oc = _oc()
     ms = e["se"]["missao"]
@@ -929,8 +932,9 @@ def sensibilidade_dv_ida(fam):
     solução escolhida de cada configuração é refeita com o Δv do trecho heliocêntrico da ida multiplicado pelo fator, sem
     reotimizar (fecho com verificar=True e fator_dv_ida): a trajetória e as datas ficam as gravadas, e mudam as massas, o
     xenônio, os instalados e a margem. O efeito no prazo sai à parte: o xenônio a mais da ida, à vazão de todos os ativos
-    e com o ciclo de trabalho (P-120), como dias a mais de empuxo que atrasam a chegada (limite superior: o empuxo a mais
-    não cabe nos arcos de voo livre)."""
+    e com o ciclo de trabalho (P-120), como dias a mais de empuxo que atrasam a chegada (estimativa, com a hipótese da
+    P-131: o empuxo a mais vem depois da trajetória gravada e entrega o Δv que falta, sem mudar a geometria).
+    Uma solução com o descasamento acima da P-125 sai como "não verificada (P-125)" na primeira conclusão."""
     cfg = ler("config/orbitador_so_eletrico.yaml")
     sc = cfg["sensibilidade_dv_ida"]
     fator, nome, h = v(sc["fator"]), sc["propulsor"], float(sc["altitude_km"])
@@ -943,11 +947,13 @@ def sensibilidade_dv_ida(fam):
          "no caso publicado (b), Fig. 4 esquerda com as declinações publicadas, o Δv da ida do modelo fica abaixo do publicado "
          f"(acima, nesta página). O Δv do trecho heliocêntrico da ida é multiplicado por {br(fator, 2)} no fecho de massa (no "
          "expoente da razão de massas, como a margem da P-014), na solução escolhida de cada configuração, **sem reotimizar**: "
-         "a trajetória e as datas ficam as gravadas. O atraso é um limite superior à parte: o xenônio a mais da ida, à vazão de "
-         "todos os ativos com o ciclo de trabalho da P-120, como dias a mais de empuxo antes da chegada. **Calculado, não "
+         "a trajetória e as datas ficam as gravadas. O atraso é uma estimativa à parte: o xenônio a mais da ida, à vazão de "
+         "todos os ativos com o ciclo de trabalho da P-120, como dias a mais de empuxo antes da chegada, supondo que esse "
+         "empuxo, depois da trajetória gravada, entrega o Δv que falta sem mudar a geometria (hipótese da P-131, não "
+         "demonstrada: numa trajetória que já empurra quase o tempo todo, alongar a ida muda o próprio Δv). **Calculado, não "
          "verificado; NÃO validado.**", "",
          "| Ativos | Instalados (base → sens.) | Margem no Falcon Heavy (base → sens.) | Xe total, kg (base → sens.) | Xe da ida, kg (base → sens.) "
-         "| Xe por propulsor / vida (base → sens.) | Folga até o último lançamento do MAV, dias | Atraso (limite superior), dias "
+         "| Xe por propulsor / vida (base → sens.) | Folga até o último lançamento do MAV, dias | Atraso estimado, dias "
          "| Folga com o atraso, dias | Conclusões (base) | Conclusões (sens., com o atraso) | Descasamento do fecho (P-125) |",
          "| -: | :- | :- | :- | :- | :- | -: | -: | -: | :- | :- | :- |"]
     for r in fam:
@@ -959,27 +965,32 @@ def sensibilidade_dv_ida(fam):
             d.append(f"| {n} | — | — | — | — | — | — | — | — | {' / '.join(_conclusoes(r, cfg))} | {s['erro']} | — |")
             continue
         se0 = _sistema(nome, n, e)
-        vazao = se0.empuxo_total_n / (se0.isp_s * sf.G0 * 1e3)   # kg/s, empuxo em N e G0 em km/s²
+        vazao = sf.Motor(se0.empuxo_total_n, se0.isp_s).vazao_kg_s   # todos os ativos, sem o ciclo de trabalho
         atraso = (s["xenonio_ida_kg"] - r["xenonio_ida_kg"]) / vazao / duty / DIA
         folga = (D(r["ultimo_lancamento_mav"]) - D(r["pronto_no_encontro"])).days
         pronto = D(s["pronto_no_encontro"]) + dt.timedelta(days=math.ceil(atraso))
         cs = _conclusoes({**s, "pronto_no_encontro": pronto.isoformat()}, cfg)
         ver = s["verificacao"]
+        if not ver["verificada"]:
+            cs[0] = "não verificada (P-125)"   # a solução gravada, como está, não fecha o Δv maior
         d.append(f"| {n} | {r['n_instalados']} → {s['n_instalados']} | {br(r['margem_falcon_heavy'] * 100, 1)} % → "
                  f"{br(s['margem_falcon_heavy'] * 100, 1)} % | {br(r['xenonio_kg'])} → {br(s['xenonio_kg'])} | "
                  f"{br(r['xenonio_ida_kg'])} → {br(s['xenonio_ida_kg'])} | {br(r['xenonio_por_propulsor_kg'] / r['vida_kg'] * 100, 1)} % → "
                  f"{br(s['xenonio_por_propulsor_kg'] / s['vida_kg'] * 100, 1)} % | {br(folga)} | {br(atraso, 1)} | {br(folga - math.ceil(atraso))} | "
                  f"{' / '.join(_conclusoes(r, cfg))} | {' / '.join(cs)} | {_sci(ver['descasamento_relativo'])} "
                  f"({'dentro' if ver['descasamento_relativo'] <= v(cfg['verificacao']['descasamento_fecho_relativo_max']) else 'fora'}) |")
+    fora = [x for x in d if "| não verificada (P-125)" in x]
     d += ["", "- **Conclusões:** converge / margem / prazo / vida, com as bandas da P-123. Na sensibilidade, o prazo usa a data "
-          "de pronto atrasada pelo limite superior.",
+          "de pronto atrasada pela estimativa, e a primeira conclusão é \"não verificada (P-125)\" quando o descasamento do fecho "
+          f"passa da P-125 ({len(fora)} das linhas acima): as margens, o xenônio e o prazo dessas linhas são os do fecho com a "
+          "trajetória gravada, sem trajetória que feche o Δv maior.",
           "- **Descasamento do fecho:** com o Δv maior, o xenônio e a massa seca mudam e a massa de chegada que o fecho pede se "
           "afasta da gravada no trecho; acima da P-125, a solução gravada deixaria de ser verificada como está (seria preciso "
           "reotimizar).",
           "- **Lançamento do MAV:** o atraso também adia o lançamento do MAV (o mais cedo é a data de pronto) e alonga a espera "
           "na superfície; o aquecimento do MAV pelo lander (results/familia1/aquecimento_mav_lander.md) não foi refeito com o atraso.",
-          "- **Fora do recorte:** o Δv das espirais e do resto da missão não muda; o XIPS-25 e a altitude de 814 km não entram "
-          "(decisão do Fabio, 2026-12-01; a sensibilidade do XIPS-25 de 87 kg só se ele pedir)."]
+          "- **Fora do recorte:** o Δv das espirais e do resto da missão não muda; as variantes do XIPS-25 e a outra altitude "
+          "não entram (decisão do Fabio, 2026-12-01; a do XIPS-25 com a vida menor só se ele pedir)."]
     return d
 
 

@@ -1611,6 +1611,8 @@ premissas:
       (results/familia1/diagnostico_orbitador_so_eletrico.md, (b), Fig. 4 esquerda com as declinações publicadas: o Δv da
       ida do modelo fica abaixo do publicado em [F121]), sem explicação com os dados publicados. O método é proposta, para
       a aprovação do Fabio: o fator entra no expoente da razão de massas da ida (como a margem da P-014), na solução gravada,
-      sem reotimizar; o atraso é um limite superior, o xenônio a mais da ida à vazão de todos os ativos com o ciclo de
-      trabalho da P-120, como dias de empuxo antes da chegada.
+      sem reotimizar; o atraso é uma estimativa, o xenônio a mais da ida à vazão de todos os ativos com o ciclo de
+      trabalho da P-120, como dias de empuxo antes da chegada, supondo (sem demonstração) que esse empuxo, depois da
+      trajetória gravada, entrega o Δv que falta sem mudar a geometria. Solução com o descasamento acima da P-125: "não
+      verificada (P-125)" (a trajetória gravada não fecha o Δv maior; seria preciso reotimizar).
     status: NÃO VALIDADA

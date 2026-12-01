@@ -299,3 +299,5 @@ def test_sensibilidade_dv_ida_so_muda_as_massas():
         assert s[k] == r0[k], k
     assert s["xenonio_ida_kg"] > r0["xenonio_ida_kg"] and s["xenonio_kg"] > r0["xenonio_kg"]
     assert s["margem_falcon_heavy"] < r0["margem_falcon_heavy"]
+    with pytest.raises(ValueError, match="P-131"):
+        ose.fecho("NEXT-C", 4, 380.0, chutes=ose._de_semente(sm), fator_dv_ida=1.08)
