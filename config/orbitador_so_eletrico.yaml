@@ -157,3 +157,10 @@ estocagem_mav:
     - "[F263] PDF p. 1: \"The results showed <0.1% mass loss in all samples, a sign of vacuum compatibility\" (só a fase de vácuo)"
     - "[F35] PDF p. 1: \"After residing on the surface for another year, the MAV will carry a payload of samples into orbit\""
     - "[F283] PDF p. 6: \"a couple of the motors will also undergo a simulated aging period to test any effects of long term storage\""
+
+sensibilidade_dv_ida:
+  # Diagnóstico, fora da conclusão comparada (decisões do Fabio, 2026-11-26 e 2026-12-01: só o NEXT-C). O Δv do trecho
+  # heliocêntrico da ida multiplicado pelo fator no fecho de massa, sem reotimizar. P-131.
+  fator: {valor: 1.08, premissa: P-131}
+  propulsor: NEXT-C
+  altitude_km: 380
